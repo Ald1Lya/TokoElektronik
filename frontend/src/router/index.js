@@ -2,6 +2,9 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
+  scrollBehavior() {
+    return { top: 0, behavior: 'smooth' }
+  },
   routes: [
     // 1. GROUP USER / HALAMAN DEPAN
     {
@@ -12,6 +15,11 @@ const router = createRouter({
           path: '',
           name: 'user.home',
           component: () => import('../views/user/dashboard-user.vue'),
+        },
+        {
+          path: '/katalog',
+          name: 'user.katalog',
+          component: () => import('../views/user/dashboard-katalog.vue'),
         },
 
       ]

@@ -20,7 +20,7 @@
         </div>
 
         <!-- Tabel Produk Terjual Terbanyak -->
-        <section class="rounded-xl border border-slate-200 bg-white">
+        <!-- <section class="rounded-xl border border-slate-200 bg-white">
           <div class="border-b border-slate-200 px-5 py-4">
             <h2 class="text-base font-semibold text-slate-800">Produk Terjual Terbanyak</h2>
             <p class="text-sm text-slate-500">Berdasarkan jumlah unit terjual</p>
@@ -69,10 +69,10 @@
               </tbody>
             </table>
           </div>
-        </section>
+        </section> -->
 
         <!-- Tabel User Pembeli Terbanyak -->
-        <section class="rounded-xl border border-slate-200 bg-white">
+        <!-- <section class="rounded-xl border border-slate-200 bg-white">
           <div class="border-b border-slate-200 px-5 py-4">
             <h2 class="text-base font-semibold text-slate-800">User Pembeli Terbanyak</h2>
             <p class="text-sm text-slate-500">Berdasarkan jumlah transaksi</p>
@@ -121,6 +121,6 @@
               </tbody>
             </table>
           </div>
-        </section>
+        </section> -->
       </main>
 </template>

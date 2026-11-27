@@ -15,24 +15,36 @@ use Illuminate\Support\Str;
 
 class ProdukController extends Controller
 {
-    public function index(Request $request): JsonResponse
-    {
-        $search = $request->query('search');
-        $search = is_string($search) ? mb_substr(trim($search), 0, 100) : '';
+public function index(Request $request)
+{
+    $search = $request->query('search');
+    $search = is_string($search) ? mb_substr(trim($search), 0, 100) : '';
 
-        $produk = Produk::query()
-            ->with(['kategori','brand']) // pastikan nama method relasi di model Produk adalah kategori()
-            ->when($search !== '', function (Builder $query) use ($search) {
-                $query->where('name', 'like', "%{$search}%");
-            })
-            ->latest()
-            ->paginate(5);
+    $kategoriId = $request->query('kategori_id');
+    $brandId = $request->query('brand_id');
 
-        return response()->json([
-            'data' => $produk,
-            'search' => $search,
-        ]);
-    }
+    $produk = Produk::query()
+        ->with(['kategori', 'brand'])
+        ->when($search !== '', function (Builder $query) use ($search) {
+            $query->where(function (Builder $q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhereHas('kategori', function (Builder $qk) use ($search) {
+                      $qk->where('name', 'like', "%{$search}%");
+                  })
+                  ->orWhereHas('brand', function (Builder $qb) use ($search) {
+                      $qb->where('name', 'like', "%{$search}%");
+                  });
+            });
+        })
+        ->when($brandId, fn (Builder $q) => $q->where('brand_id', $brandId))
+        ->latest()
+        ->paginate(5);
+
+    return response()->json([
+        'data' => $produk,
+        'search' => $search,
+    ]);
+}
 
     
     public function store(Request $request): JsonResponse

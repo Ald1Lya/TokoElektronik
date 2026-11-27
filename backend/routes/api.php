@@ -19,8 +19,10 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 
-// TAMBAHKAN INI (Route Publik untuk dashboard-user.vue, tanpa login)
+// TAMBAHKAN Routeuntuk Public User Bukan Admin dan Untuk narik data only read 
 Route::get('/beranda', [BerandaController::class, 'index']);
+Route::get('/produk', [ProdukController::class, 'index']);
+Route::get('/brand', [BrandController::class, 'index']);
 
 
 Route::prefix('auth')->group(function(){

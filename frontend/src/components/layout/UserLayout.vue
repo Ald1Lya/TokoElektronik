@@ -18,8 +18,11 @@ import FooterView from '../footer/FooterView.vue';
           <li>
             <RouterLink :to="{ name: 'user.home' }" class="nav">Beranda</RouterLink>
           </li>
-          <li><a href="#grading" class="nav">Katalog</a></li>
-          <li><a href="#grading" class="nav">Garansi</a></li>
+          <li>
+            <RouterLink :to="{ name: 'user.katalog' }" class="nav">Katalog</RouterLink>
+          </li>
+
+          <li><a href="#grading" class="nav">Tukar Tambah</a></li>
           <li><a href="#testimoni" class="nav">Tentang</a></li>
         </ul>
 
@@ -43,7 +46,11 @@ import FooterView from '../footer/FooterView.vue';
 
     <!-- KONTEN DINAMIS -->
     <main class="flex-1">
-      <RouterView />
+      <RouterView v-slot="{ Component }">
+        <Transition name="page-fade" mode="out-in">
+          <component :is="Component" />
+        </Transition>
+      </RouterView>
     </main>
 
     <!-- FOOTER -->
@@ -108,5 +115,18 @@ import FooterView from '../footer/FooterView.vue';
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
   }
+}
+
+.page-fade-enter-active,
+.page-fade-leave-active {
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+.page-fade-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.page-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
 }
 </style>
