@@ -1,0 +1,16 @@
+{
+  "name": "fullstack-app",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n \"LARAVEL,VUE\" -c \"red,green\" \"php backend/artisan serve\" \"npm --prefix frontend run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  },
+  "version": "1.0.0",
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
