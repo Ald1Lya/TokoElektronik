@@ -1,6 +1,6 @@
 import { ref } from 'vue'
-import router from '../../router/index.js'
-import { loginApi, registerApi, logoutApi, checkAdminApi } from '../../api/auth.api.js'
+import router from '../../Router/index.js'
+import { loginApi, registerApi, logoutApi, checkAdminApi } from '../../Api/auth.api.js'
 
 export function useAuth() {
   const isLoading = ref(false)

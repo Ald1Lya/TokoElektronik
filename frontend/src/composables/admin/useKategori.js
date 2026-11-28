@@ -1,12 +1,12 @@
 import { ref } from 'vue'
-import router from '../../router'
+import router from '../../Router'
 import {
   getKategoriApi,
   getKategoriByIdApi,
   createKategoriApi,
   updateKategoriApi,
   deleteKategoriApi,
-} from '../../api/kategori.api'
+} from '../../Api/kategori.api'
 
 export function useKategori() {
   const kategoris = ref([])

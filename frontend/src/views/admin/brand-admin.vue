@@ -1,3 +1,20 @@
+<script setup>
+import { useBrandAdminView } from '../../Composables/Pages/Admin/brandAdmin.util';
+const {
+    brands,
+    isLoading,
+    pagination,
+    errorMessage,
+    itemToDelete,
+    isDeleting,
+    fetchBrand,
+    bukaModalHapus,
+    konfirmasiHapus,
+}=useBrandAdminView()
+
+</script>
+
+
 <template>
   <div class="flex-1">
     <main class="space-y-6 p-4 sm:p-6 lg:p-8">
@@ -164,38 +181,3 @@
   </div>
 </template>
 
-<script setup>
-import { ref, onMounted } from 'vue'
-import { useBrand } from '../../composables/admin/useBrand'
-
-const {
-  brands,
-  isLoading,
-  pagination,
-  errorMessage,
-  fetchBrand,
-  hapusBrand,
-} = useBrand()
-
-const itemToDelete = ref(null)
-const isDeleting = ref(false)
-
-onMounted(() => {
-  fetchBrand?.()
-})
-
-function bukaModalHapus(item) {
-  itemToDelete.value = item
-}
-
-async function konfirmasiHapus() {
-  if (!itemToDelete.value || isDeleting.value) return
-  isDeleting.value = true
-  try {
-    await hapusBrand(itemToDelete.value.id)
-    itemToDelete.value = null
-  } finally {
-    isDeleting.value = false
-  }
-}
-</script>

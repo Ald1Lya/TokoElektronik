@@ -1,25 +1,14 @@
 <script setup>
-import { reactive, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
-import { useKategori } from '../../../../composables/admin/useKategori'
 
-const route = useRoute()
-const id = route.query.id // Menangkap ?id=... dari RouterLink
+import { editKategoriCrud } from '../../../../Composables/Pages/Admin/Crud/Kategori/edit.util';
 
-const { isLoading, errorMessage, fetchKategoriById, ubahKategori } = useKategori()
-
-const form = reactive({
-  name: '',
-  deskripsi: '',
-
-})
-onMounted(async () => {
-  const data = await fetchKategoriById(id)
-  if (data) {
-    form.name = data.name
-    form.deskripsi = data.deskripsi || ''
-  }
-})
+const{
+    id,
+    isLoading,
+    errorMessage,
+    ubahKategori,
+    form,
+}=editKategoriCrud()
 
 </script>
 

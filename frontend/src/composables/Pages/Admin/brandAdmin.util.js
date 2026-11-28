@@ -1,0 +1,48 @@
+import { ref, onMounted } from 'vue'
+import { useBrand } from '../../Admin/useBrand'
+
+export function useBrandAdminView() {
+  const {
+    brands,
+    isLoading,
+    pagination,
+    errorMessage,
+    fetchBrand,
+    hapusBrand,
+  } = useBrand()
+
+  const itemToDelete = ref(null)
+  const isDeleting = ref(false)
+
+  onMounted(() => {
+    fetchBrand?.()
+  })
+
+  function bukaModalHapus(item) {
+    itemToDelete.value = item
+  }
+
+  async function konfirmasiHapus() {
+    if (!itemToDelete.value || isDeleting.value) return
+    isDeleting.value = true
+    try {
+      await hapusBrand(itemToDelete.value.id)
+      itemToDelete.value = null
+    } finally {
+      isDeleting.value = false
+    }
+  }
+
+  return {
+    brands,
+    isLoading,
+    pagination,
+    errorMessage,
+    itemToDelete,
+    isDeleting,
+    fetchBrand,
+    hapusBrand,
+    bukaModalHapus,
+    konfirmasiHapus,
+  }
+}

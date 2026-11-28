@@ -1,13 +1,12 @@
 <script setup>
-import { reactive } from 'vue'
-import { useKategori } from '../../../../composables/admin/useKategori'
+import { tambahKategoriCrud } from '../../../../Composables/Pages/Admin/Crud/Kategori/create.util';
 
-const { isLoading, errorMessage, tambahKategori } = useKategori()
-
-const form = reactive({
-  name: '',
-  deskripsi: '',
-})
+const{
+      isLoading,
+    errorMessage,
+    tambahKategori,
+    form
+}=tambahKategoriCrud()
 </script>
 
 

@@ -1,3 +1,23 @@
+<script setup>
+
+import { useProdukAdminView } from '../../Composables/Pages/Admin/produkAdmin.util';
+
+const{
+    storageUrl,
+    produks,
+    pagination,
+    search,
+    isLoading,
+    errorMessage,
+    itemToDelete,
+    fetchProduk,
+    bukaModalHapus,
+    konfirmasiHapus,
+}= useProdukAdminView()
+
+</script>
+
+
 <template>
   <main class="flex-1 space-y-6 p-4 sm:p-6 lg:p-8">
     <!-- Header + tombol tambah -->
@@ -102,7 +122,7 @@
               <td class="px-5 py-3">
                 <img
                   v-if="item.gambar"
-                  :src="`http://127.0.0.1:8000/storage/${item.gambar}`"
+                  :src="`${storageUrl}${item.gambar}`"
                   :alt="item.name"
                   class="h-12 w-12 rounded-lg border border-slate-200 object-cover"
                 />
@@ -189,33 +209,3 @@
   </div>
 </template>
 
-<script setup>
-import { ref, onMounted } from 'vue'
-import { useProduk } from '../../composables/admin/useProduk'
-
-const {
-  produks,
-  pagination,
-  search,
-  isLoading,
-  errorMessage,
-  fetchProduk,
-  hapusProduk,
-} = useProduk()
-
-const itemToDelete = ref(null)
-
-onMounted(() => {
-  fetchProduk()
-})
-
-function bukaModalHapus(item) {
-  itemToDelete.value = item
-}
-
-async function konfirmasiHapus() {
-  if (!itemToDelete.value) return
-  await hapusProduk(itemToDelete.value.id)
-  itemToDelete.value = null
-}
-</script>

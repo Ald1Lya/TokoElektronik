@@ -1,3 +1,22 @@
+<script setup>
+import { useAdminBerandaView } from '../../Composables/Pages/Admin/dashboardAdmin.util';
+
+const {
+  storageUrl,
+  form,
+  loading,
+  errors,
+  message,
+  messageType,
+  previewNewImages,
+  previewNewBg,
+  onFileChange,
+  onBackgroundChange,
+  onSubmit,
+} = useAdminBerandaView()
+</script>
+
+
 <template>
   <main class="flex-1 space-y-6 p-4 sm:p-6 lg:p-8">
 
@@ -188,57 +207,3 @@
   </main>
 </template>
 
-<script>
-import { ref, onMounted } from 'vue'
-import { useBeranda } from '../../composables/admin/useBeranda'
-
-export default {
-  name: 'AdminBeranda',
-  setup() {
-    const { form, loading, errors,
-           fetchBeranda, handleFileUpload, 
-          message, messageType, 
-          handleBackgroundUpload,
-          submitBeranda, } = useBeranda()
-
-    const storageUrl = 'http://127.0.0.1:8000/storage/'
-    const previewNewImages = ref([])
-    const previewNewBg = ref(null)  
-
-    const onFileChange = (event) => {
-      handleFileUpload(event)
-      previewNewImages.value = form.value.gambar.map((file) => URL.createObjectURL(file))
-    }
-
-
-    const onBackgroundChange = (event) => {  
-        handleBackgroundUpload(event)
-        const file = form.value.background
-        previewNewBg.value = file ? URL.createObjectURL(file) : null
-     }
-
-    const onSubmit = async () => {
-      await submitBeranda()
-      previewNewImages.value = []
-    }
-
-    onMounted(() => {
-      fetchBeranda()
-    })
-
-    return {
-      form,
-      loading,
-      errors,
-      storageUrl,
-      previewNewImages,
-      message,
-      messageType, 
-       previewNewBg, 
-         onBackgroundChange, 
-      onFileChange,
-      onSubmit,
-    }
-  },
-}
-</script>

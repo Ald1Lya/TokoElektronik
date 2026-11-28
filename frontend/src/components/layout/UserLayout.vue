@@ -1,6 +1,6 @@
 <script setup>
 import { RouterLink, RouterView } from 'vue-router'
-import FooterView from '../footer/FooterView.vue';
+import FooterView from '../Footer/FooterView.vue';
 </script>
 
 <template>

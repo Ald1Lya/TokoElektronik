@@ -1,3 +1,17 @@
+<script setup>
+import { AuthRegister } from '../../Composables/Pages/Auth/register.util';
+
+const{
+    isLoading,
+    errorMessage,
+    hasAdmin,
+    checkAdminStatus,
+    register,
+    roles,
+    form,
+}=AuthRegister()
+</script>
+
 <template>
   <!-- Background full screen -->
   <div data-aos="fade-up" class="fixed inset-0 -z-10">
@@ -131,29 +145,3 @@
   </div>
 </template>
 
-
-<script setup>
-import { reactive, onMounted } from 'vue'
-import { RouterLink } from 'vue-router'
-import { useAuth } from '../../composables/Auth/useAuth'
-
-const { isLoading, errorMessage, hasAdmin, checkAdminStatus, register } = useAuth()
-
-const roles = [
-  { label: 'Admin', value: 'admin' },
-  { label: 'User', value: 'user' },
-]
-
-const form = reactive({
-  name: '',
-  email: '',
-  password: '',
-  password_confirmation: '',
-  role: 'admin', // default admin jika belum ada admin
-})
-
-onMounted(async () => {
-  await checkAdminStatus()
-  form.role = hasAdmin.value ? 'user' : 'admin'
-})
-</script>

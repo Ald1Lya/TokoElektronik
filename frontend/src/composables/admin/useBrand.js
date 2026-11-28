@@ -1,12 +1,12 @@
 import { ref } from 'vue'
-import router from '../../router'
+import router from '../../Router'
 import {
   getBrandApi,
   getBrandByIdApi,
   createBrandApi,
   updateBrandApi,
   deleteBrandApi,
-} from '../../api/brand.api'
+} from '../../Api/brand.api'
 
 export function useBrand() {
   const brands = ref([])

@@ -1,12 +1,14 @@
 <script setup>
-import { reactive } from 'vue'
-import { useBrand } from '../../../../composables/admin/useBrand'
 
-const { isLoading, errorMessage, tambahBrand } = useBrand()
+import { createBrandcrud } from '../../../../Composables/Pages/Admin/Crud/Brand/create.util';
 
-const form = reactive({
-  name: '',
-})
+const{
+    isLoading,
+    errorMessage,
+    form,
+    tambahBrand,
+}=createBrandcrud()
+
 </script>
 
 
@@ -16,8 +18,8 @@ const form = reactive({
    <!-- FORM TAMBAH  -->
         <section class="rounded-xl border border-slate-200 bg-white">
           <div class="border-b border-slate-200 px-5 py-4">
-            <h3 class="text-base font-semibold text-slate-800">Edit Kategori</h3>
-            <p class="text-sm text-slate-500">Ubah Isi Kategori</p>
+            <h3 class="text-base font-semibold text-slate-800">Tambah Brand</h3>
+            <p class="text-sm text-slate-500">Tambah Isi Brand</p>
           </div>
 
           <form class="space-y-4 p-5" @submit.prevent="tambahBrand(form)">
@@ -26,7 +28,7 @@ const form = reactive({
             </p>
             <div>
               <label for="nama" class="mb-1.5 block text-sm font-medium text-slate-700">
-                Nama Kategori
+                Nama Brand
               </label>
 
                             <!-- yang awalnya id diganti pake v-model pada input -->

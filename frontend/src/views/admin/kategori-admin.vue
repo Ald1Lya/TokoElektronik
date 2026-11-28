@@ -1,3 +1,21 @@
+<script setup>
+import { useKategoriAdminView } from '../../Composables/Pages/Admin/kategoriAdmin.util';
+
+const{
+    kategoris,
+    isLoading,
+    pagination,
+    errorMessage,
+    fetchKategori,
+    hapusKategori,
+    bukaModalHapus,
+    konfirmasiHapus,
+}=useKategoriAdminView()
+
+
+</script>
+
+
 <template>
   <div class="flex-1">
     <main class="space-y-6 p-4 sm:p-6 lg:p-8">
@@ -168,38 +186,3 @@
   </div>
 </template>
 
-<script setup>
-import { ref, onMounted } from 'vue'
-import { useKategori } from '../../composables/admin/useKategori'
-
-const {
-  kategoris,
-  isLoading,
-  pagination,
-  errorMessage,
-  fetchKategori,
-  hapusKategori,
-} = useKategori()
-
-const itemToDelete = ref(null)
-const isDeleting = ref(false)
-
-onMounted(() => {
-  fetchKategori?.()
-})
-
-function bukaModalHapus(item) {
-  itemToDelete.value = item
-}
-
-async function konfirmasiHapus() {
-  if (!itemToDelete.value || isDeleting.value) return
-  isDeleting.value = true
-  try {
-    await hapusKategori(itemToDelete.value.id)
-    itemToDelete.value = null
-  } finally {
-    isDeleting.value = false
-  }
-}
-</script>

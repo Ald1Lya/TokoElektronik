@@ -1,136 +1,25 @@
 <script setup>
-import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
-import { getPublicBerandaApi } from '../../api/beranda.api'
-import { getPublicProdukApi } from '../../api/produk.api'
-import { getPublicBrandApi } from '../../api/brand.api'
+import { useDashboardUserView } from '../../Composables/Pages/User/dashboardUser.util';
 
-const data = ref(null)
-const loading = ref(true)
-const produkList = ref([])
-const brandList = ref([])
-const storageUrl = 'http://127.0.0.1:8000/storage/'
-
-
-// Format harga ke Rupiah
-const formatRupiah = (angka) => {
-  if (!angka) return 'Rp 0'
-  return 'Rp ' + Number(angka).toLocaleString('id-ID')
-}
-
-
-// Bagi brand menjadi 2 baris bergantian (Atas: Apple, Infinix... | Bawah: Asus, Samsung...)
-const brandRow1 = computed(() => brandList.value.filter((_, i) => i % 2 === 0))
-const brandRow2 = computed(() => brandList.value.filter((_, i) => i % 2 === 1))
-
-// 1. Ambil array gambar banner dari input admin (data.gambar)
-const slides = computed(() => {
-  if (!data.value?.gambar) return []
-
-  const rawGambar = Array.isArray(data.value.gambar)
-    ? data.value.gambar
-    : JSON.parse(data.value.gambar || '[]')
-
-  return rawGambar.map((path, index) => ({
-    src: storageUrl + path,
-    alt: `Banner ${index + 1}`,
-  }))
-})
-
-
-
-// 2. Rapikan sistemgrading1-3 dari admin menjadi array untuk v-for
-const gradingList = computed(() =>
-  [
-    data.value?.sistemgrading1,
-    data.value?.sistemgrading2,
-    data.value?.sistemgrading3,
-  ].filter(Boolean)
-)
-
-// 3. Rapikan testimoni1-3 dari admin menjadi array untuk v-for
-const testimoniList = computed(() =>
-  [
-    data.value?.testimoni1,
-    data.value?.testimoni2,
-    data.value?.testimoni3,
-  ].filter(Boolean)
-)
-
-// Logika Slider Kartu Bertumpuk
-const activeIndex = ref(0)
-let timer = null
-
-const nextSlide = () => {
-  if (slides.value.length <= 1) return
-  activeIndex.value = (activeIndex.value + 1) % slides.value.length
-}
-
-const getCardClass = (index) => {
-  const total = slides.value.length
-  if (total === 1) {
-    return 'z-30 translate-x-0 scale-100 rotate-0 opacity-100 shadow-2xl'
-  }
-
-  const diff = (index - activeIndex.value + total) % total
-
-  if (diff === 0) {
-    return 'z-30 translate-x-0 scale-100 rotate-0 opacity-100 shadow-2xl'
-  }
-  if (diff === 1) {
-    return 'z-20 translate-x-28 sm:translate-x-48 md:translate-x-72 lg:translate-x-96 scale-90 rotate-6 opacity-75 hover:opacity-95 shadow-lg'
-  }
-  return 'z-20 -translate-x-28 sm:-translate-x-48 md:-translate-x-72 lg:-translate-x-96 scale-90 -rotate-6 opacity-75 hover:opacity-95 shadow-lg'
-}
-
-const stopAutoSlide = () => {
-  if (timer) clearInterval(timer)
-}
-
-const startAutoSlide = () => {
-  stopAutoSlide()
-  if (slides.value.length > 1) {
-    timer = setInterval(nextSlide, 2500)
-  }
-}
-
-
-// <-- 2. Panggil API Beranda & Produk bersamaan di sini
-onMounted(async () => {
-  try {
-    const [resBeranda, resProduk, resBrand] = await Promise.all([
-      getPublicBerandaApi(),
-      getPublicProdukApi(),
-      getPublicBrandApi(),
-    ])
-
-    data.value = resBeranda.data.data
-
-    // Ambil array produk (mendukung format paginate Laravel maupun array biasa)
-    const rawProduk = resProduk.data.data
-    const list = Array.isArray(rawProduk) ? rawProduk : (rawProduk?.data || [])
-    produkList.value = list.slice(0, 4) // Tampilkan 4 unit terbaru di beranda
-
-
-    // Ambil array brand (mendukung paginate maupun array biasa)
-    const rawBrand = resBrand.data.data
-    brandList.value = Array.isArray(rawBrand) ? rawBrand : (rawBrand?.data || [])
-
-
-    startAutoSlide()
-  } catch (err) {
-    console.error('Gagal ambil beranda / produk:', err)
-  } finally {
-    loading.value = false
-    await nextTick()
-    window.AOS?.refreshHard()
-  }
-})
-
-onUnmounted(() => {
-  stopAutoSlide()
-})
-
+const {
+  storageUrl,
+  formatRupiah,
+  data,
+  loading,
+  produkList,
+  brandList,
+  brandRow1,
+  brandRow2,
+  slides,
+  gradingList,
+  testimoniList,
+  activeIndex,
+  getCardClass,
+  startAutoSlide,
+  stopAutoSlide,
+} = useDashboardUserView()
 </script>
+
 
 <template>
   <div>
@@ -270,6 +159,7 @@ onUnmounted(() => {
   </div>
 </section>
 
+
     <!-- ===== GRADING (Dari input sistemgrading1, 2, 3 Admin) ===== -->
     <section v-if="gradingList.length" id="grading" class="max-w-5xl mx-auto px-6 mt-20">
       <h2 data-aos="fade-up" class="text-2xl font-bold text-center mb-8">Sistem Grading</h2>
@@ -306,22 +196,15 @@ onUnmounted(() => {
     </section>
 
 
-<!-- ===== SECTION BRAND (Gerak Scroll Menyamping Atas-Bawah) ===== -->
 <!-- ===== SECTION BRAND (Modern Pill Marquee) ===== -->
 <section v-if="brandList.length > 0" class="max-w-7xl mx-auto px-6 mt-14">
   <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
-    <div>
-      <h2 class="text-2xl font-bold  text-gray-900 mt-1">Brand Tersedia</h2>
-    </div>
+    <h2 class="text-2xl font-bold text-gray-900">Brand Tersedia</h2>
   </div>
 
-  <!-- Container Marquee Bersih -->
-  <div class="relative overflow-hidden py-4 space-y-4">
-    <!-- Fade pinggir kiri & kanan menyatu ke background putih -->
-    <div class="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-white via-white/80 to-transparent z-10"></div>
-    <div class="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-white via-white/80 to-transparent z-10"></div>
-
-    <!-- BARIS ATAS (Gerak ke Kiri) -->
+  <!-- Container Marquee dengan Fade Transparan Asli (mask-fade) -->
+  <div class="relative overflow-hidden py-3 space-y-4 mask-fade">
+    <!-- BARIS ATAS -->
     <div class="flex w-max animate-marquee-left hover:[animation-play-state:paused]">
       <div
         v-for="loop in 4"
@@ -331,7 +214,7 @@ onUnmounted(() => {
         <div
           v-for="brand in brandRow1"
           :key="brand.id + '-' + loop"
-          class="group flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-white border border-gray-200/80 shadow-sm hover:border-blue-500 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 cursor-default"
+          class="group flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-white border border-gray-200/80 shadow-sm hover:border-blue-500 hover:shadow-md transition-all duration-300 cursor-default"
         >
           <span class="w-2.5 h-2.5 rounded-full bg-gray-900 group-hover:bg-blue-600 transition-colors"></span>
           <span class="text-base md:text-lg font-extrabold uppercase tracking-wider text-gray-800 group-hover:text-blue-600 transition-colors whitespace-nowrap">
@@ -341,9 +224,9 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- BARIS BAWAH (Gerak ke Kanan) -->
+    <!-- BARIS BAWAH -->
     <div
-      v-if="brandRow2.length > 0"
+      v-if="brandList.length >= 2"
       class="flex w-max animate-marquee-right hover:[animation-play-state:paused]"
     >
       <div
@@ -354,7 +237,7 @@ onUnmounted(() => {
         <div
           v-for="brand in brandRow2"
           :key="brand.id + '-' + loop"
-          class="group flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm hover:bg-blue-600 hover:border-blue-600 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 cursor-default"
+          class="group flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-slate-900 border border-slate-800 shadow-sm hover:bg-blue-600 hover:border-blue-600 hover:shadow-md transition-all duration-300 cursor-default"
         >
           <span class="w-2.5 h-2.5 rounded-full bg-blue-400 group-hover:bg-white transition-colors"></span>
           <span class="text-base md:text-lg font-extrabold uppercase tracking-wider text-white whitespace-nowrap">
@@ -371,29 +254,49 @@ onUnmounted(() => {
 
 
 <style scoped>
+/* Fade tepi kiri & kanan transparan asli tanpa lapisan kotak putih */
+.mask-fade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
 @keyframes marqueeLeft {
   0% {
-    transform: translateX(0%);
+    transform: translate3d(0%, 0, 0);
   }
   100% {
-    transform: translateX(-25%);
+    transform: translate3d(-25%, 0, 0);
   }
 }
 
 @keyframes marqueeRight {
   0% {
-    transform: translateX(-25%);
+    transform: translate3d(-25%, 0, 0);
   }
   100% {
-    transform: translateX(0%);
+    transform: translate3d(0%, 0, 0);
   }
 }
 
 .animate-marquee-left {
-  animation: marqueeLeft 14s linear infinite;
+  animation: marqueeLeft 16s linear infinite;
+  will-change: transform;
 }
 
 .animate-marquee-right {
-  animation: marqueeRight 14s linear infinite;
+  animation: marqueeRight 16s linear infinite;
+  will-change: transform;
 }
 </style>

@@ -1,7 +1,7 @@
 import { createApp, nextTick } from 'vue'
 import './style.css'
 import App from './App.vue'
-import router from './router' // Otomatis membaca src/router/index.js
+import router from './Router' // Otomatis membaca src/router/index.js
 
 const app = createApp(App)
 

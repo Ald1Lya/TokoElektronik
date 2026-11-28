@@ -9,17 +9,17 @@ const router = createRouter({
     // 1. GROUP USER / HALAMAN DEPAN
     {
       path: '/',
-      component: () => import('../components/layout/UserLayout.vue'),
+      component: () => import('../Components/Layout/UserLayout.vue'),
       children: [
         {
           path: '',
           name: 'user.home',
-          component: () => import('../views/user/dashboard-user.vue'),
+          component: () => import('../Views/User/dashboard-user.vue'),
         },
         {
           path: '/katalog',
           name: 'user.katalog',
-          component: () => import('../views/user/dashboard-katalog.vue'),
+          component: () => import('../Views/User/dashboard-katalog.vue'),
         },
 
       ]
@@ -31,13 +31,13 @@ const router = createRouter({
     {
       path: '/login',
       name: 'auth.login',
-      component: () => import('../views/auth/login.vue'),
+      component: () => import('../Views/Auth/login.vue'),
       meta: { guestOnly: true }
     },
     {
       path: '/register',
       name: 'auth.register',
-      component: () => import('../views/auth/register.vue'),
+      component: () => import('../Views/Auth/register.vue'),
       meta: { guestOnly: true }
     },
 
@@ -49,47 +49,47 @@ const router = createRouter({
     {
       path: '/admin',
       redirect: '/admin/dashboard', 
-      component: () => import('../components/layout/AdminLayout.vue'),
+      component: () => import('../Components/Layout/AdminLayout.vue'),
       meta: { requiresAuth: true, role: 'admin' }, // Berlaku untuk semua children di bawahnya
       children: [
         {
           path: 'dashboard',
           name: 'admin.dashboard',
-          component: () => import('../views/admin/dashboard-admin.vue'),
+          component: () => import('../Views/Admin/dashboard-admin.vue'),
         },
 
         // URL UNTUK KATEGORI
         {
           path: 'kategori',
           name: 'admin.kategori',
-          component: ()=> import('../views/admin/kategori-admin.vue'),
+          component: ()=> import('../Views/Admin/kategori-admin.vue'),
         },
         {
           path: 'kategori/create',
           name: 'admin.create.kategori',
-          component: ()=> import('../views/admin/crud/kategori/create.vue'),
+          component: ()=> import('../Views/Admin/Crud/Kategori/create.vue'),
         },
         {
           path: 'kategori/edit',
           name: 'admin.edit.kategori',
-          component: ()=> import('../views/admin/crud/kategori/edit.vue'),
+          component: ()=> import('../Views/Admin/Crud/Kategori/edit.vue'),
         },
 
         // Url untuk Produk
         {
           path: 'produk',
           name: 'admin.produk',
-          component: ()=> import('../views/admin/produk-admin.vue'),
+          component: ()=> import('../Views/Admin/produk-admin.vue'),
         },
         {
           path: 'produk/create',
           name: 'admin.create.produk',
-          component: ()=> import('../views/admin/crud/produk/create.vue'),
+          component: ()=> import('../Views/Admin/Crud/Produk/create.vue'),
         },
         {
           path: 'produk/edit',
           name: 'admin.edit.produk',
-          component: ()=> import('../views/admin/crud/produk/edit.vue'),
+          component: ()=> import('../Views/Admin/Crud/Produk/edit.vue'),
         },
 
 
@@ -97,17 +97,17 @@ const router = createRouter({
         {
           path: 'brand',
           name: 'admin.brand',
-          component: ()=> import('../views/admin/brand-admin.vue'),
+          component: ()=> import('../Views/Admin/brand-admin.vue'),
         },
         {
           path: 'brand/create',
           name: 'admin.create.brand',
-          component: ()=> import('../views/admin/crud/brand/create.vue'),
+          component: ()=> import('../Views/Admin/Crud/Brand/create.vue'),
         },
         {
           path: 'brand/edit',
           name: 'admin.edit.brand',
-          component: ()=> import('../views/admin/crud/brand/edit.vue'),
+          component: ()=> import('../Views/Admin/Crud/Brand/edit.vue'),
         },
         
         
@@ -115,7 +115,7 @@ const router = createRouter({
         {
           path: 'laporan',
           name: 'admin.laporan',
-          component: ()=> import('../views/admin/laporan-admin.vue'),
+          component: ()=> import('../Views/Admin/laporan-admin.vue'),
         },
 
 

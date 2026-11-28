@@ -1,3 +1,16 @@
+<script setup>
+import { AuthLogin } from '../../Composables/Pages/Auth/login.util';
+
+const{
+      isLoading,
+    errorMessage,
+    login,
+    showPassword,
+    form,
+    passwordInputType,
+    togglePassword,
+}=AuthLogin()
+</script>
 
 
 <template>
@@ -113,15 +126,3 @@
 </template>
 
 
-
-<script setup>
-import { ref, reactive, computed } from 'vue'
-import { useAuth } from '../../composables/Auth/useAuth'
-
-const { isLoading, errorMessage, login } = useAuth()
-
-const showPassword = ref(false)
-const form = reactive({ email: '', password: '', remember: false })
-const passwordInputType = computed(() => (showPassword.value ? 'text' : 'password'))
-const togglePassword = () => (showPassword.value = !showPassword.value)
-</script>

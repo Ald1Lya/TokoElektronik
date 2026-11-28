@@ -1,12 +1,12 @@
 import { ref } from 'vue'
-import router from '../../router'
+import router from '../../Router'
 import {
   getProdukApi,
   getProdukByIdApi,
   createProdukApi,
   updateProdukApi,
   deleteProdukApi,
-} from '../../api/produk.api'
+} from '../../Api/produk.api'
 
 export function useProduk(){
     const produks=ref([])

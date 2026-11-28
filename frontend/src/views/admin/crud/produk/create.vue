@@ -1,35 +1,20 @@
 <script setup>
-import { reactive, onMounted } from 'vue'
-import { useProduk } from '../../../../composables/admin/useProduk'
-import { useKategori } from '../../../../composables/admin/useKategori'
-import { useBrand } from '../../../../composables/admin/useBrand'
 
-const { isLoading, errorMessage, tambahProduk } = useProduk()
-const { kategoris, fetchKategori } = useKategori()
-const { brands, fetchBrand } = useBrand()
+import { createProdukCrud } from '../../../../Composables/Pages/Admin/Crud/Produk/create.util';
 
-onMounted(() => {
-  fetchKategori()
-  fetchBrand()
-})
+const{
+      isLoading,
+    errorMessage,
+    tambahProduk,
+    kategoris,
+    fetchKategori,
+    brands,
+    fetchBrand,
+    form,
+}=createProdukCrud()
 
-const form = reactive({
-  name: '',
-  kategori_id: '',
-  brand_id: '',
-  harga: '',
-  stok: '',
-  batas_stok: '',
-  grade: '',
-  deskripsi: '',
-  status: 'aktif',
-  gambar: null,
-})
-
-function onFileChange(e) {
-  form.gambar = e.target.files?.[0] || null
-}
 </script>
+
 
 <template>
   <!-- FORM TAMBAH PRODUK -->

@@ -1,54 +1,18 @@
 <script setup>
-import { reactive, ref, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
-import { useProduk } from '../../../../composables/admin/useProduk'
-import { useKategori } from '../../../../composables/admin/useKategori'
-import { useBrand } from '../../../../composables/admin/useBrand'
 
-const route = useRoute()
-const { isLoading, errorMessage, fetchProdukById, editProduk } = useProduk()
-const { kategoris, fetchKategori } = useKategori()
-const { brands, fetchBrand } = useBrand()
+import { editProdukCrud } from '../../../../Composables/Pages/Admin/Crud/Produk/edit.util';
 
-const produkId = route.query.id
-const currentSku = ref('')
 
-const form = reactive({
-  name: '',
-  kategori_id: '',
-  brand_id: '',
-  harga: '',
-  stok: '',
-  batas_stok: '',
-  grade: '',
-  deskripsi: '',
-  status: 'aktif',
-  gambar: null,
-})
+const{
+    isLoading,
+    errorMessage,
+    editProduk,
+    kategoris,
+    brands,
+    onFileChange,
+    form,
+}=editProdukCrud()
 
-function onFileChange(e) {
-  form.gambar = e.target.files?.[0] || null
-}
-
-onMounted(async () => {
-  // Muat kategori dan brand bersamaan sebelum mengisi data produk
-  await Promise.all([fetchKategori(), fetchBrand()])
-
-  if (!produkId) return
-  const data = await fetchProdukById(produkId)
-  if (!data) return
-
-  currentSku.value = data.sku ?? '-'
-  form.name = data.name ?? ''
-  form.kategori_id = data.kategori_id ?? ''
-  form.brand_id = data.brand_id ?? ''
-  form.harga = data.harga ?? ''
-  form.stok = data.stok ?? ''
-  form.batas_stok = data.batas_stok ?? ''
-  form.grade = data.grade ?? ''
-  form.deskripsi = data.deskripsi ?? ''
-  form.status = data.status ?? 'aktif'
-})
 </script>
 
 <template>
@@ -119,11 +83,13 @@ onMounted(async () => {
         </select>
       </div>
 
+
       <!-- Brand -->
       <div>
         <label class="mb-1.5 block text-sm font-medium text-slate-700">
           Brand
         </label>
+
         <select
           v-model="form.brand_id"
           required
