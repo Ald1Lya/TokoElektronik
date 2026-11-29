@@ -1,6 +1,6 @@
 import { reactive, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { useBrand } from '../../../../Admin/useBrand'
+import { useBrand } from '../../../../Master/useBrand'
 
 
 export function editBrandCrud(){

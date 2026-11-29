@@ -1,6 +1,6 @@
 
 import { ref, onMounted } from 'vue'
-import { useProduk } from '../../Admin/useProduk.js'
+import { useProduk } from '../../Master/useProduk.js'
 import { STORAGE_URL } from '../../../Format/format.js'
 
 export function useProdukAdminView(){

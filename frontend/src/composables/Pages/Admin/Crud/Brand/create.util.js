@@ -1,5 +1,5 @@
 import { reactive } from 'vue'
-import { useBrand } from '../../../../Admin/useBrand'
+import { useBrand } from '../../../../Master/useBrand'
 
 
 

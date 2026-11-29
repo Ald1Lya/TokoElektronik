@@ -6,6 +6,7 @@ const{
       isLoading,
     errorMessage,
     tambahProduk,
+    onFileChange,
     kategoris,
     fetchKategori,
     brands,

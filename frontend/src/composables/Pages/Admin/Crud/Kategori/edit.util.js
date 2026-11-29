@@ -1,6 +1,6 @@
 import { reactive, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { useKategori } from '../../../../Admin/useKategori'
+import { useKategori } from '../../../../Master/useKategori'
 
 
 export function editKategoriCrud(){

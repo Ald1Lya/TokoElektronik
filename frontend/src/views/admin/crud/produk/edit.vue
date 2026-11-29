@@ -5,12 +5,15 @@ import { editProdukCrud } from '../../../../Composables/Pages/Admin/Crud/Produk/
 
 const{
     isLoading,
+    produkId,
     errorMessage,
     editProduk,
     kategoris,
     brands,
     onFileChange,
     form,
+    preview,    // 4. Wajib di-return biar kebaca di template .vue
+    currentSku, // Sekalian di-return biar bisa dipakai kalau perlu
 }=editProdukCrud()
 
 </script>

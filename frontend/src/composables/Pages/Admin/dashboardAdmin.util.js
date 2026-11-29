@@ -1,5 +1,5 @@
 import { ref, onMounted } from 'vue'
-import { useBeranda } from '../../Admin/useBeranda.js'
+import { useBeranda } from '../../Master/useBeranda.js'
 import { STORAGE_URL } from '../../../Format/format.js'
 
 export function useAdminBerandaView() {

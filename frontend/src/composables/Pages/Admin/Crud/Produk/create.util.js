@@ -1,13 +1,16 @@
 import { reactive, onMounted } from 'vue'
-import { useProduk } from '../../../../Admin/useProduk'
-import { useKategori } from '../../../../Admin/useKategori'
-import { useBrand } from '../../../../Admin/useBrand'
+import { useProduk } from '../../../../Master/useProduk'
+import { useKategori } from '../../../../Master/useKategori'
+import { useBrand } from '../../../../Master/useBrand'
+
 
 
 export function createProdukCrud(){
 const { isLoading, errorMessage, tambahProduk } = useProduk()
 const { kategoris, fetchKategori } = useKategori()
 const { brands, fetchBrand } = useBrand()
+
+
 
 onMounted(() => {
   fetchKategori()
@@ -27,9 +30,20 @@ const form = reactive({
   gambar: null,
 })
 
+
 function onFileChange(e) {
-  form.gambar = e.target.files?.[0] || null
-}
+    // 3. Perhatikan: pakai 'files' (ada huruf s), bukan 'file'
+    const file = e.target.files?.[0] || null
+
+    form.gambar = file
+
+    if (file) {
+      // 4. Ubah file lokal menjadi URL sementara agar bisa dibaca tag <img>
+      preview.value = URL.createObjectURL(file)
+    } else {
+      preview.value = null
+    }
+  }
 
 
 return{
@@ -40,6 +54,7 @@ return{
     fetchKategori,
     brands,
     fetchBrand,
+    onFileChange,
     form,
 }
 

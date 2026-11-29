@@ -1,5 +1,5 @@
 import { ref, onMounted } from 'vue'
-import { useBrand } from '../../Admin/useBrand'
+import { useBrand } from '../../Master/useBrand'
 
 export function useBrandAdminView() {
   const {

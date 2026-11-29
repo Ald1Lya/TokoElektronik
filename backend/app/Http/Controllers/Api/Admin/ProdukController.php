@@ -37,6 +37,7 @@ public function index(Request $request)
             });
         })
         ->when($brandId, fn (Builder $q) => $q->where('brand_id', $brandId))
+        ->when($kategoriId, fn (Builder $q) => $q->where('kategori_id', $kategoriId))
         ->latest()
         ->paginate(5);
 
