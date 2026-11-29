@@ -1,5 +1,5 @@
 import { ref, onMounted } from 'vue'
-import { useKategori } from '../../Master/useKategori'
+import { useKategori } from '../../Composables/Master/useKategori'
 
 
 export function useKategoriAdminView(){

@@ -1,8 +1,8 @@
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
-import { getPublicBerandaApi } from '../../../Api/beranda.api.js'
-import { getPublicProdukApi } from '../../../Api/produk.api.js'
-import { getPublicBrandApi } from '../../../Api/brand.api.js'
-import { STORAGE_URL, formatRupiah } from '../../../Format/format.js'
+import { getPublicBerandaApi } from '../../Api/beranda.api.js'
+import { getPublicProdukApi } from '../../Api/produk.api.js'
+import { getPublicBrandApi } from '../../Api/brand.api.js'
+import { STORAGE_URL, formatRupiah } from '../../Format/format.js'
 
 export function useDashboardUserView() {
   const data = ref(null)

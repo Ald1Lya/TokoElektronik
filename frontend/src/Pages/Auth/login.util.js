@@ -1,5 +1,5 @@
 import { ref, reactive, computed } from 'vue'
-import { useAuth } from '../../Auth/useAuth'
+import { useAuth } from '../../Composables/Auth/useAuth'
 
 
 export function AuthLogin(){

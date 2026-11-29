@@ -1,6 +1,6 @@
 import { reactive, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
-import { useAuth } from '../../Auth/useAuth'
+import { useAuth } from '../../Composables/Auth/useAuth'
 
 
 

@@ -1,6 +1,6 @@
 <script setup>
 
-import { createProdukCrud } from '../../../../Composables/Pages/Admin/Crud/Produk/create.util';
+import { createProdukCrud } from '../../../../Pages/Admin/Crud/Produk/create.util';
 
 const{
       isLoading,

@@ -1,5 +1,5 @@
 <script setup>
-import { useAdminBerandaView } from '../../Composables/Pages/Admin/dashboardAdmin.util';
+import { useAdminBerandaView } from '../../Pages/Admin/dashboardAdmin.util';
 
 const {
   storageUrl,

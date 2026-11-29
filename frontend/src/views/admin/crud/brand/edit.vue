@@ -1,5 +1,5 @@
 <script setup>
-import { editBrandCrud } from '../../../../Composables/Pages/Admin/Crud/Brand/edit.util';
+import { editBrandCrud } from '../../../../Pages/Admin/Crud/Brand/edit.util';
 
 const{
     isLoading,

@@ -1,6 +1,6 @@
 <script setup>
 
-import { useProdukAdminView } from '../../Composables/Pages/Admin/produkAdmin.util';
+import { useProdukAdminView } from '../../Pages/Admin/produkAdmin.util';
 
 const{
     storageUrl,

@@ -1,6 +1,6 @@
 <script setup>
 
-import { editKategoriCrud } from '../../../../Composables/Pages/Admin/Crud/Kategori/edit.util';
+import { editKategoriCrud } from '../../../../Pages/Admin/Crud/Kategori/edit.util';
 
 const{
     id,

@@ -1,9 +1,9 @@
 import { reactive, ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { useProduk } from '../../../../Master/useProduk'
-import { useKategori } from '../../../../Master/useKategori'
-import { useBrand } from '../../../../Master/useBrand'
-import { STORAGE_URL } from '../../../../../Format/format' // 1. Import STORAGE_URL di sini
+import { useProduk } from '../../../../Composables/Master/useProduk'
+import { useKategori } from '../../../../Composables/Master/useKategori'
+import { useBrand } from '../../../../Composables/Master/useBrand'
+import { STORAGE_URL } from '../../../../Format/format' // 1. Import STORAGE_URL di sini
 
 export function editProdukCrud() {
   const route = useRoute()

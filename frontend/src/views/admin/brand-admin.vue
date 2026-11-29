@@ -1,5 +1,5 @@
 <script setup>
-import { useBrandAdminView } from '../../Composables/Pages/Admin/brandAdmin.util';
+import { useBrandAdminView } from '../../Pages/Admin/brandAdmin.util';
 const {
     brands,
     isLoading,

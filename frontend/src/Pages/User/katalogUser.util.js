@@ -1,6 +1,6 @@
 import { ref, onMounted, nextTick } from 'vue'
-import { getPublicProdukApi } from '../../../Api/produk.api.js'
-import { STORAGE_URL, formatRupiah } from '../../../Format/format.js'
+import { getPublicProdukApi } from '../../Api/produk.api.js'
+import { STORAGE_URL, formatRupiah } from '../../Format/format.js'
 
 export function useDashboardKatalogView() {
   const loading = ref(true)

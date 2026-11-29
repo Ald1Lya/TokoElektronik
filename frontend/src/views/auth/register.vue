@@ -1,5 +1,5 @@
 <script setup>
-import { AuthRegister } from '../../Composables/Pages/Auth/register.util';
+import { AuthRegister } from '../../Pages/Auth/register.util';
 
 const{
     isLoading,

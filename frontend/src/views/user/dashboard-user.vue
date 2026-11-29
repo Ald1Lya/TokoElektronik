@@ -1,5 +1,5 @@
 <script setup>
-import { useDashboardUserView } from '../../Composables/Pages/User/dashboardUser.util';
+import { useDashboardUserView } from '../../Pages/User/dashboardUser.util';
 
 const {
   storageUrl,

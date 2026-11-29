@@ -1,5 +1,5 @@
 <script setup>
-import { useDashboardKatalogView } from '../../Composables/Pages/User/katalogUser.util';
+import { useDashboardKatalogView } from '../../Pages/User/katalogUser.util';
 
 const {
   storageUrl,

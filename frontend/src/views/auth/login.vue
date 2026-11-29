@@ -1,5 +1,5 @@
 <script setup>
-import { AuthLogin } from '../../Composables/Pages/Auth/login.util';
+import { AuthLogin } from '../../Pages/Auth/login.util';
 
 const{
       isLoading,

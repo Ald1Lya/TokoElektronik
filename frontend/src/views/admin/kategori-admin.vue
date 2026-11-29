@@ -1,5 +1,5 @@
 <script setup>
-import { useKategoriAdminView } from '../../Composables/Pages/Admin/kategoriAdmin.util';
+import { useKategoriAdminView } from '../../Pages/Admin/kategoriAdmin.util';
 
 const{
     kategoris,

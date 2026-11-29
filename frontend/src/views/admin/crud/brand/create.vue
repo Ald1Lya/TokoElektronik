@@ -1,6 +1,6 @@
 <script setup>
 
-import { createBrandcrud } from '../../../../Composables/Pages/Admin/Crud/Brand/create.util';
+import { createBrandcrud } from '../../../../Pages/Admin/Crud/Brand/create.util';
 
 const{
     isLoading,

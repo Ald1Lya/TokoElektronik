@@ -1,7 +1,7 @@
 import { reactive, onMounted } from 'vue'
-import { useProduk } from '../../../../Master/useProduk'
-import { useKategori } from '../../../../Master/useKategori'
-import { useBrand } from '../../../../Master/useBrand'
+import { useProduk } from '../../../../Composables/Master/useProduk'
+import { useKategori } from '../../../../Composables/Master/useKategori'
+import { useBrand } from '../../../../Composables/Master/useBrand'
 
 
 

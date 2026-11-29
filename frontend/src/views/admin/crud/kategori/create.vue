@@ -1,5 +1,5 @@
 <script setup>
-import { tambahKategoriCrud } from '../../../../Composables/Pages/Admin/Crud/Kategori/create.util';
+import { tambahKategoriCrud } from '../../../../Pages/Admin/Crud/Kategori/create.util';
 
 const{
       isLoading,

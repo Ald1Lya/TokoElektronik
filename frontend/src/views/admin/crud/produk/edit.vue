@@ -1,6 +1,6 @@
 <script setup>
 
-import { editProdukCrud } from '../../../../Composables/Pages/Admin/Crud/Produk/edit.util';
+import { editProdukCrud } from '../../../../Pages/Admin/Crud/Produk/edit.util';
 
 
 const{

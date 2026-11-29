@@ -1,6 +1,6 @@
 import { ref, onMounted } from 'vue'
-import { useBeranda } from '../../Master/useBeranda.js'
-import { STORAGE_URL } from '../../../Format/format.js'
+import { useBeranda } from '../../Composables/Master/useBeranda.js'
+import { STORAGE_URL } from '../../Format/format.js'
 
 export function useAdminBerandaView() {
   const {
