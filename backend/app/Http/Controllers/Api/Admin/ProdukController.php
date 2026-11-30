@@ -113,7 +113,7 @@ public function index(Request $request)
             'harga' => ['required', 'numeric', 'min:0'],
             'stok' => ['required', 'integer', 'min:0'],
             'batas_stok' => ['required', 'integer', 'min:0'],
-            'gambar' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+            'gambar' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
             'status' => ['required', 'in:aktif,nonaktif'],
          // 'sku' dihapus dari validasi karena dibuat otomatis
             'grade' => ['required', 'in:likenew,good,minus'],
