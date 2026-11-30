@@ -14,6 +14,11 @@ use App\Http\Controllers\Api\Admin\KategoriController;
 use App\Http\Controllers\Api\Admin\ProdukController;
 
 
+// COntroller User 
+use App\Http\Controllers\Api\User\PemesananController;
+
+
+
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
@@ -33,7 +38,7 @@ Route::prefix('auth')->group(function(){
 });
 
 
-
+// APi Untuk Admin
 Route::middleware('auth:sanctum')->prefix('admin')->group(function () {
 
     Route::apiResource('kategori', KategoriController::class);
@@ -43,4 +48,13 @@ Route::middleware('auth:sanctum')->prefix('admin')->group(function () {
     Route::apiResource('produk', ProdukController::class);
     
     Route::apiResource('beranda', BerandaController::class);
+});
+
+
+
+// API Untuk User
+Route::middleware('auth:sanctum')->prefix('user')->group(function(){
+   
+Route::apiResource('pemesanan', PemesananController::class);
+
 });

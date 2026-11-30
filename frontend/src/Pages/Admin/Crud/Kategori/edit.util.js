@@ -36,5 +36,7 @@ export function editKategoriCrud() {
     errorMessage,
     form,
     handleSubmit,
+    ubahKategori,
+    handleSubmit,
   }
 }

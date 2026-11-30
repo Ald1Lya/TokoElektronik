@@ -25,5 +25,6 @@ export function tambahKategoriCrud() {
     errorMessage,
     form,
     handleSubmit,
+    tambahKategori,
   }
 }

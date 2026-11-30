@@ -22,8 +22,10 @@ import FooterView from '../Footer/FooterView.vue';
             <RouterLink :to="{ name: 'user.katalog' }" class="nav">Katalog</RouterLink>
           </li>
 
-          <li><a href="#grading" class="nav">Tukar Tambah</a></li>
-          <li><a href="#testimoni" class="nav">Tentang</a></li>
+          <li> <!--ATAU menggunakan path khusus ROute bukan pindah halaman tapi pake # -->
+          <router-link :to="{ path: 'user.home', hash: '#tentang' }" class="nav">Tentang Kami</router-link>
+          </li>
+
         </ul>
 
         <!-- Kanan -->

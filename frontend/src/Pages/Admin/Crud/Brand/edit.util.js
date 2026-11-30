@@ -3,24 +3,21 @@ import { useRoute } from 'vue-router'
 import { useBrand } from '../../../../Composables/Master/useBrand'
 
 export function editBrandCrud() {
-  // ── 1. Setup / Imports ──
   const route = useRoute()
   const id = route.query.id
+  // Pastikan nama 'ubahBrand' di bawah ini sama persis dengan yang di-return oleh useBrand()
   const { isLoading, errorMessage, fetchBrandById, ubahBrand } = useBrand()
 
-  // ── 2. State ──
   const form = reactive({
     name: '',
   })
 
-  // ── 3. Handler ──
   async function handleSubmit() {
     const fd = new FormData()
     fd.append('name', form.name)
     await ubahBrand(id, fd)
   }
 
-  // ── 4. onMounted & return ──
   onMounted(async () => {
     const data = await fetchBrandById(id)
     if (data) {

@@ -3,11 +3,10 @@
 import { editKategoriCrud } from '../../../../Pages/Admin/Crud/Kategori/edit.util';
 
 const{
-    id,
     isLoading,
     errorMessage,
-    ubahKategori,
     form,
+    handleSubmit,
 }=editKategoriCrud()
 
 </script>
@@ -29,8 +28,7 @@ const{
             {{ errorMessage }}
           </p>
 
-      <form @submit.prevent="ubahKategori(id, form)" class="space-y-4 p-5">
-
+      <form @submit.prevent="handleSubmit" class="space-y-4 p-5">
             <div>
               <label for="nama" class="mb-1.5 block text-sm font-medium text-slate-700">
                 Nama Kategori

@@ -14,7 +14,7 @@
 
       <!-- Kanan: Info singkat & Copyright -->
       <div class="text-center sm:text-right text-xs space-y-1">
-        <p class="text-gray-400">Samarinda • Buka tiap hari 09.00 - 21.00</p>
+        <!-- <p class="text-gray-400">Samarinda • Buka tiap hari 09.00 - 21.00</p> -->
         <p class="text-gray-500">&copy; 2026 Gadget Bekas</p>
       </div>
 

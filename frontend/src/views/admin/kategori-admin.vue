@@ -6,6 +6,8 @@ const{
     isLoading,
     pagination,
     errorMessage,
+    itemToDelete,
+    isDeleting,
     fetchKategori,
     hapusKategori,
     bukaModalHapus,
@@ -145,6 +147,13 @@ const{
             >
               Berikutnya
             </button>
+                    <button
+                      type="button"
+                      class="rounded-md px-2.5 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-50"
+                      @click="bukaModalHapus(item)"
+                    >
+                      Hapus
+                    </button>
           </div>
         </div>
       </section>

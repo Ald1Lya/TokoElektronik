@@ -2,10 +2,11 @@
 import { tambahKategoriCrud } from '../../../../Pages/Admin/Crud/Kategori/create.util';
 
 const{
-      isLoading,
+    isLoading,
     errorMessage,
-    tambahKategori,
-    form
+    form,
+    handleSubmit,
+    tambahKategori
 }=tambahKategoriCrud()
 </script>
 

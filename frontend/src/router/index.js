@@ -2,11 +2,31 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  scrollBehavior() {
+
+
+  // SIntak untuk nge scroll doang biar smooth ga patah
+  scrollBehavior(to, from, savedPosition) {
+    // 1. Jika user menekan tombol Back/Forward browser, kembalikan ke posisi terakhir
+    if (savedPosition) {
+      return savedPosition
+    }
+    
+    // 2. Jika URL memiliki hash (misal: /#tentang), scroll ke elemen tersebut
+    if (to.hash) {
+      return {
+        el: to.hash,
+        behavior: 'smooth',
+        // top: 80, // <-- Aktifkan baris ini jika bagian #tentang tertutup navbar fixed
+      }
+    }
+
+    // 3. Jika pindah halaman biasa, scroll ke paling atas
     return { top: 0, behavior: 'smooth' }
   },
+
+
   routes: [
-    // 1. GROUP USER / HALAMAN DEPAN
+    // 1. GROUP USER / HALAMAN DEPAN Public Tanpa Login Ataupin Role Login
     {
       path: '/',
       component: () => import('../Components/Layout/UserLayout.vue'),

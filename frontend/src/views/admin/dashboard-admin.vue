@@ -164,7 +164,7 @@ const {
 
       <!-- 3. Testimoni -->
       <div class="space-y-4 border-t border-slate-100 pt-6">
-        <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Testimoni</h3>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Tentang Kami</h3>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
             <label class="mb-1 block text-sm font-medium text-slate-700">Testimoni 1</label>

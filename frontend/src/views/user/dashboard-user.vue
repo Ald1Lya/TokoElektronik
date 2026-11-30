@@ -37,13 +37,13 @@ const {
       </div>
 
       <!-- Layer 2: Judul & Paragraf Banner dari Admin -->
-      <div class="px-6 relative z-10 max-w-4xl mx-auto">
+      <div class="px-6 relative max-w-4xl mx-auto">
         <h1 data-aos="fade-up" class="text-3xl md:text-5xl font-bold leading-tight text-gray-900">
           {{ data?.bannerjudul }}
         </h1>
-        <p data-aos="fade-up" data-aos-delay="120" class="mt-3 text-gray-700 font-medium">
+        <h2 data-aos="fade-up" data-aos-delay="120" class="text-4xl font-medium leading-tight text-blue-700">
           {{ data?.bannerparagraf }}
-        </p>
+        </h2>
       </div>
 
       <!-- Layer 2: Stacked Cards Slider (Maks 3 Foto dari Admin) -->
@@ -179,9 +179,9 @@ const {
       </div>
     </section>
 
-    <!-- ===== TESTIMONI (Dari input testimoni1, 2, 3 Admin) ===== -->
-    <section v-if="testimoniList.length" id="testimoni" class="max-w-5xl mx-auto px-6 mt-20 mb-20">
-      <h2 data-aos="fade-up" class="text-2xl font-bold text-center mb-8">Testimoni</h2>
+    <!-- ===== Tentang Kami (Dari input testimoni1, 2, 3 Admin) ===== -->
+    <section v-if="testimoniList.length" id="tentang" class="max-w-5xl mx-auto px-6 mt-20 mb-20">
+      <h2 data-aos="fade-up" class="text-2xl font-bold text-center mb-8">Tentang Kami</h2>
       <div class="grid md:grid-cols-3 gap-5">
         <div
           v-for="(item, index) in testimoniList"

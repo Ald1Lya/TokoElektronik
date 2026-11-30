@@ -43,6 +43,8 @@ return{
     hapusKategori,
     bukaModalHapus,
     konfirmasiHapus,
+    itemToDelete,
+    isDeleting,
 }
 
 }
