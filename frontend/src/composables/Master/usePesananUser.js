@@ -7,9 +7,9 @@ import {
   updatePemesananUserApi,
   deletePemesananUserApi,
 } from '../../Api/pemesananuser'
-import { getApiErrorMessage, MESSAGES } from '../../Format/format.js'
+import { getApiErrorMessage, MESSAGES, createMessageRef } from '../../Format/format.js'
 
-const successMessage = ref('')
+const successMessage = createMessageRef('success')
 
 export function usePesananUser(){
     const pemesanans = ref([])
@@ -22,7 +22,7 @@ export function usePesananUser(){
     })
     const search = ref('')
     const isLoading =ref(false)
-    const errorMessage = ref('')
+    const errorMessage = createMessageRef('error')
 
 
     // Ambil daftar pemesanan (mendukung pagination & search)

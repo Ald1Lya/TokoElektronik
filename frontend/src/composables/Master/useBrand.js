@@ -7,14 +7,14 @@ import {
   updateBrandApi,
   deleteBrandApi,
 } from '../../Api/brand.api'
-import { getApiErrorMessage, MESSAGES } from '../../Format/format.js'
+import { getApiErrorMessage, MESSAGES, createMessageRef } from '../../Format/format.js'
 
-const successMessage = ref('')
+const successMessage = createMessageRef('success')
 
 export function useBrand() {
   const brands = ref([])
   const isLoading = ref(false)
-  const errorMessage = ref('')
+  const errorMessage = createMessageRef('error')
   const pagination = ref({
     current_page: 1,
     last_page: 1,

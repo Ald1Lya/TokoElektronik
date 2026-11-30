@@ -1,3 +1,5 @@
+import { createApp, h, ref, watch } from 'vue'
+
 export const STORAGE_URL = 'http://127.0.0.1:8000/storage/'
 
 export const formatRupiah = (angka) => {
@@ -73,4 +75,143 @@ export const MESSAGES = {
     berhasilHapus: 'Data beranda berhasil dihapus.',
     gagalHapus: 'Gagal menghapus data beranda.',
   },
+}
+
+// ============================================================
+// TOAST GLOBAL — seluruhnya ditangani di file ini
+// ============================================================
+
+const toast = ref(null)
+let toastTimer
+let toastApp
+
+const TOAST_STYLE = `
+@keyframes __toast_in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.__toast {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 360px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  animation: __toast_in 0.2s ease;
+}
+.__toast-success {
+  border: 1px solid #a7f3d0;
+  background: #ecfdf5;
+  color: #047857;
+}
+.__toast-error {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+.__toast p {
+  margin: 0;
+  line-height: 1.4;
+}
+.__toast button {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  opacity: 0.6;
+}
+.__toast button:hover { opacity: 1; }
+`
+
+function mountToastHost() {
+  if (toastApp || typeof document === 'undefined') return
+
+  const style = document.createElement('style')
+  style.textContent = TOAST_STYLE
+  document.head.appendChild(style)
+
+  const host = document.createElement('div')
+  document.body.appendChild(host)
+
+  const ToastHost = {
+    setup() {
+      const close = () => {
+        toast.value = null
+      }
+
+      return () => {
+        const current = toast.value
+        if (!current) return null
+
+        const isError = current.type === 'error'
+
+        return h(
+          'div',
+          {
+            class: ['__toast', isError ? '__toast-error' : '__toast-success'],
+            role: 'status',
+          },
+          [
+            h('span', null, isError ? '⚠' : '✓'),
+            h('p', null, current.message),
+            h(
+              'button',
+              {
+                type: 'button',
+                'aria-label': 'Tutup notifikasi',
+                onClick: close,
+              },
+              '×'
+            ),
+          ]
+        )
+      }
+    },
+  }
+
+  toastApp = createApp(ToastHost)
+  toastApp.mount(host)
+}
+
+export { toast }
+
+export const showToast = (message, type = 'success', duration = 3000) => {
+  if (!message || typeof document === 'undefined') return
+
+  mountToastHost()
+  clearTimeout(toastTimer)
+  toast.value = { type, message }
+
+  toastTimer = setTimeout(() => {
+    toast.value = null
+  }, duration)
+}
+
+// Ref pesan biasa + otomatis memunculkan toast dan mengosongkan diri
+export const createMessageRef = (type = 'error', duration = 3000) => {
+  const message = ref('')
+  let timer
+
+  watch(message, (value) => {
+    clearTimeout(timer)
+    if (!value) return
+
+    showToast(value, type, duration)
+    timer = setTimeout(() => {
+      message.value = ''
+    }, duration)
+  })
+
+  return message
 }

@@ -7,9 +7,9 @@ import {
   updateProdukApi,
   deleteProdukApi,
 } from '../../Api/produk.api'
-import { getApiErrorMessage, MESSAGES } from '../../Format/format.js'
+import { getApiErrorMessage, MESSAGES, createMessageRef } from '../../Format/format.js'
 
-const successMessage = ref('')
+const successMessage = createMessageRef('success')
 
 export function useProduk(){
     const produks=ref([])
@@ -22,7 +22,7 @@ export function useProduk(){
     })
     const search = ref('')
     const isLoading =ref(false)
-    const errorMessage = ref('')
+    const errorMessage = createMessageRef('error')
 
 
     // Ambil daftar produk (mendukung pagination & search)

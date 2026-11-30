@@ -1,7 +1,7 @@
 import { ref, computed } from 'vue'
 import router from '../../Router/index.js'
 import { loginApi, registerApi, logoutApi, checkAdminApi } from '../../Api/auth.api.js'
-import { getApiErrorMessage, MESSAGES } from '../../Format/format.js'
+import { getApiErrorMessage, MESSAGES, createMessageRef } from '../../Format/format.js'
 
 function getStoredUser() {
   try {
@@ -17,7 +17,7 @@ const userName = computed(() => currentUser.value?.name || currentUser.value?.em
 
 export function useAuth() {
   const isLoading = ref(false)
-  const errorMessage = ref('')
+  const errorMessage = createMessageRef('error')
   const hasAdmin = ref(true)  //default true agar  dropdown tidak ngedip  muncul sebelum cek API
 
   function setSessionAndRedirect(token, user) {

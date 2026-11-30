@@ -5,7 +5,7 @@ import {
   createBerandaApi,
   deleteBerandaApi,
 } from '../../Api/beranda.api'
-import { MESSAGES } from '../../Format/format.js'
+import { MESSAGES, showToast } from '../../Format/format.js'
 
 export function useBeranda() {
   const beranda = ref(null)
@@ -18,6 +18,7 @@ export function useBeranda() {
   const showMessage = (type, text, duration = 3000) => {
     messageType.value = type
     message.value = text
+    showToast(text, type, duration)
     setTimeout(() => {
       message.value = ''
     }, duration)
