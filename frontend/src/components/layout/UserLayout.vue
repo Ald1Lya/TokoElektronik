@@ -3,7 +3,7 @@ import { RouterLink, RouterView } from 'vue-router'
 import FooterView from '../Footer/FooterView.vue';
 import { useAuth } from '../../Composables/Auth/useAuth'
 
-const { isLoggedIn } = useAuth()
+const { isLoggedIn, logout } = useAuth()
 
 function refreshAos() {
   window.AOS?.refreshHard()
@@ -51,6 +51,14 @@ function refreshAos() {
           >
             Pemesanan
           </RouterLink>
+          <button
+            v-if="isLoggedIn"
+            type="button"
+            class="text-sm font-medium text-gray-700 hover:text-red-600 transition"
+            @click="logout"
+          >
+            Logout
+          </button>
         </div>
       </div>
     </nav>

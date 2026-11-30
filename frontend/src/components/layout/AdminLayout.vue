@@ -1,7 +1,9 @@
 <script setup>
 import { ref, watch } from 'vue'
 import { RouterView, RouterLink, useRoute } from 'vue-router'
+import { useAuth } from '../../Composables/Auth/useAuth'
 
+const { logout } = useAuth()
 const sidebarOpen = ref(false)
 const route = useRoute()
 
@@ -109,6 +111,13 @@ watch(() => route.fullPath, () => {
 
         <div class="flex items-center gap-3">
           <span class="hidden text-sm text-slate-500 sm:block">Halo, Admin</span>
+          <button
+            type="button"
+            class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-red-600"
+            @click="logout"
+          >
+            Logout
+          </button>
           <div class="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 text-sm font-semibold text-white">
             A
           </div>
