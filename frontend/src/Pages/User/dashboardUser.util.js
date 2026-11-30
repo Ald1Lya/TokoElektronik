@@ -2,7 +2,7 @@ import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import { getPublicBerandaApi } from '../../Api/beranda.api.js'
 import { getPublicProdukApi } from '../../Api/produk.api.js'
 import { getPublicBrandApi } from '../../Api/brand.api.js'
-import { STORAGE_URL, formatRupiah } from '../../Format/format.js'
+import { STORAGE_URL, formatRupiah, formatGambar } from '../../Format/format.js'
 
 export function useDashboardUserView() {
   const data = ref(null)
@@ -115,7 +115,8 @@ export function useDashboardUserView() {
   })
 
   return {
-    storageUrl: STORAGE_URL, // Tetap pakai nama 'storageUrl' biar template HTML kamu gak usah diubah!
+    storageUrl: STORAGE_URL,
+    formatGambar,
     formatRupiah,
     data,
     loading,

@@ -2,7 +2,7 @@
 import { useDashboardUserView } from '../../Pages/User/dashboardUser.util';
 
 const {
-  storageUrl,
+  formatGambar,
   formatRupiah,
   data,
   loading,
@@ -29,7 +29,7 @@ const {
       <div class="absolute inset-0 z-0 pointer-events-none select-none">
         <img
           v-if="data?.background"
-          :src="storageUrl + data.background"
+          :src="formatGambar(data.background)"
           class="w-full h-full object-cover opacity-100"
           alt="Hero Background"
         />
@@ -123,7 +123,7 @@ const {
       <!-- Foto Produk -->
       <div class="overflow-hidden aspect-square bg-gray-100">
         <img
-          :src="item.gambar ? storageUrl + item.gambar : 'https://placehold.co/400x400?text=No+Image'"
+          :src="formatGambar(item.gambar)"
           class="w-full h-full object-cover hover:scale-105 transition duration-300"
           :alt="item.nama"
         />

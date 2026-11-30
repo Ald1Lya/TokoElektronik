@@ -7,6 +7,9 @@ import {
   updateBrandApi,
   deleteBrandApi,
 } from '../../Api/brand.api'
+import { getApiErrorMessage, MESSAGES } from '../../Format/format.js'
+
+const successMessage = ref('')
 
 export function useBrand() {
   const brands = ref([])
@@ -35,7 +38,7 @@ export function useBrand() {
         from: paginator.from || 1,
       }
     } catch (error) {
-      errorMessage.value = 'Gagal memuat data brand.'
+      errorMessage.value = getApiErrorMessage(error, MESSAGES.brand.gagalMuat)
     } finally {
       isLoading.value = false
     }
@@ -44,11 +47,12 @@ export function useBrand() {
   // READ BY ID (Untuk halaman Edit)
   async function fetchBrandById(id) {
     isLoading.value = true
+    errorMessage.value = ''
     try {
       const response = await getBrandByIdApi(id)
       return response.data.data
     } catch (error) {
-      errorMessage.value = 'Data brand tidak ditemukan.'
+      errorMessage.value = getApiErrorMessage(error, MESSAGES.brand.tidakDitemukan)
       return null
     } finally {
       isLoading.value = false
@@ -59,14 +63,13 @@ export function useBrand() {
   async function tambahBrand(form) {
     isLoading.value = true
     errorMessage.value = ''
+    successMessage.value = ''
     try {
       await createBrandApi(form)
-      router.push({ name: 'admin.brand' }) // Langsung balik ke tabel
+      successMessage.value = MESSAGES.brand.berhasilTambah
+      router.push({ name: 'admin.brand' })
     } catch (error) {
-      const errors = error.response?.data?.errors
-      errorMessage.value = errors
-        ? Object.values(errors)[0][0]
-        : (error.response?.data?.message || 'Gagal menambah brand.')
+      errorMessage.value = getApiErrorMessage(error, MESSAGES.brand.gagalTambah)
     } finally {
       isLoading.value = false
     }
@@ -76,26 +79,31 @@ export function useBrand() {
   async function ubahBrand(id, form) {
     isLoading.value = true
     errorMessage.value = ''
+    successMessage.value = ''
     try {
       await updateBrandApi(id, form)
-      router.push({ name: 'admin.brand' }) // Langsung balik ke tabel
+      successMessage.value = MESSAGES.brand.berhasilUbah
+      router.push({ name: 'admin.brand' })
     } catch (error) {
-      const errors = error.response?.data?.errors
-      errorMessage.value = errors
-        ? Object.values(errors)[0][0]
-        : (error.response?.data?.message || 'Gagal mengubah brand.')
+      errorMessage.value = getApiErrorMessage(error, MESSAGES.brand.gagalUbah)
     } finally {
       isLoading.value = false
     }
   }
 
-  // DELETE (Tanpa confirm() bawaan browser)
+  // DELETE
   async function hapusBrand(id) {
+    isLoading.value = true
+    errorMessage.value = ''
+    successMessage.value = ''
     try {
       await deleteBrandApi(id)
+      successMessage.value = MESSAGES.brand.berhasilHapus
       await fetchBrand(pagination.value.current_page)
     } catch (error) {
-      errorMessage.value = error.response?.data?.message || 'Gagal menghapus brand.'
+      errorMessage.value = getApiErrorMessage(error, MESSAGES.brand.gagalHapus)
+    } finally {
+      isLoading.value = false
     }
   }
 
@@ -104,6 +112,7 @@ export function useBrand() {
     isLoading,
     pagination,
     errorMessage,
+    successMessage,
     fetchBrand,
     fetchBrandById,
     tambahBrand,

@@ -1,7 +1,7 @@
 
 import { ref, onMounted } from 'vue'
 import { useProduk } from '../../Composables/Master/useProduk.js'
-import { STORAGE_URL } from '../../Format/format.js'
+import { STORAGE_URL, formatGambar, formatRupiah } from '../../Format/format.js'
 
 export function useProdukAdminView(){
 const {
@@ -10,6 +10,7 @@ const {
   search,
   isLoading,
   errorMessage,
+  successMessage,
   fetchProduk,
   hapusProduk,
 } = useProduk()
@@ -33,11 +34,14 @@ async function konfirmasiHapus() {
 
 return{
     storageUrl: STORAGE_URL,
+    formatGambar,
+    formatRupiah,
     produks,
     pagination,
     search,
     isLoading,
     errorMessage,
+    successMessage,
     itemToDelete,
     fetchProduk,
     hapusProduk,

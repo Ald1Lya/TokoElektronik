@@ -5,6 +5,7 @@ import {
   createBerandaApi,
   deleteBerandaApi,
 } from '../../Api/beranda.api'
+import { MESSAGES } from '../../Format/format.js'
 
 export function useBeranda() {
   const beranda = ref(null)
@@ -62,7 +63,7 @@ export function useBeranda() {
       }
     } catch (error) {
       console.error('Gagal mengambil data beranda:', error)
-      showMessage('error', 'Gagal memuat data beranda.')
+      showMessage('error', MESSAGES.beranda.gagalMuat)
     } finally {
       loading.value = false
     }
@@ -85,7 +86,7 @@ export function useBeranda() {
       }
     } catch (error) {
       console.error('Gagal mengambil detail beranda:', error)
-      showMessage('error', 'Gagal memuat detail beranda.')
+      showMessage('error', MESSAGES.beranda.gagalDetail)
     } finally {
       loading.value = false
     }
@@ -96,7 +97,7 @@ export function useBeranda() {
     const files = Array.from(event.target.files)
 
     if (files.length > 3) {
-      showMessage('error', 'Maksimal hanya boleh mengupload 3 foto!')
+      showMessage('error', MESSAGES.beranda.maksimalGambar)
       event.target.value = ''
       form.value.gambar = []
       return
@@ -147,14 +148,14 @@ export function useBeranda() {
       form.value.gambar = []
       form.value.background = null
 
-    showMessage('success', 'Konten beranda berhasil disimpan!')
+    showMessage('success', MESSAGES.beranda.berhasilSimpan)
     } catch (error) {
       if (error.response?.status === 422) {
         errors.value = error.response.data.errors
-        showMessage('error', 'Periksa kembali field yang wajib diisi.')
+        showMessage('error', MESSAGES.beranda.periksaField)
       } else {
         console.error('Terjadi kesalahan:', error)
-        showMessage('error', 'Terjadi kesalahan, gagal menyimpan.')
+        showMessage('error', MESSAGES.beranda.gagalSimpan)
       }
     } finally {
       loading.value = false
@@ -168,10 +169,10 @@ export function useBeranda() {
     try {
       await deleteBerandaApi(id)
       beranda.value = null
-      showMessage('success', 'Data beranda berhasil dihapus.')
+      showMessage('success', MESSAGES.beranda.berhasilHapus)
     } catch (error) {
       console.error('Gagal menghapus data:', error)
-      showMessage('error', 'Gagal menghapus data beranda.')
+      showMessage('error', MESSAGES.beranda.gagalHapus)
     } finally {
       loading.value = false
     }

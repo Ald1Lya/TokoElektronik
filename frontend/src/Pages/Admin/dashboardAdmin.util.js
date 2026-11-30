@@ -1,6 +1,6 @@
 import { ref, onMounted } from 'vue'
 import { useBeranda } from '../../Composables/Master/useBeranda.js'
-import { STORAGE_URL } from '../../Format/format.js'
+import { STORAGE_URL, formatGambar } from '../../Format/format.js'
 
 export function useAdminBerandaView() {
   const {
@@ -41,6 +41,7 @@ export function useAdminBerandaView() {
 
   return {
     storageUrl: STORAGE_URL,
+    formatGambar,
     form,
     loading,
     errors,

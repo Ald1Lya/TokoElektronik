@@ -7,6 +7,7 @@ export function useBrandAdminView() {
     isLoading,
     pagination,
     errorMessage,
+    successMessage,
     fetchBrand,
     hapusBrand,
   } = useBrand()
@@ -38,6 +39,7 @@ export function useBrandAdminView() {
     isLoading,
     pagination,
     errorMessage,
+    successMessage,
     itemToDelete,
     isDeleting,
     fetchBrand,

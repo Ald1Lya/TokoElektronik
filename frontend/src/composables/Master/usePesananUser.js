@@ -7,6 +7,9 @@ import {
   updatePemesananUserApi,
   deletePemesananUserApi,
 } from '../../Api/pemesananuser'
+import { getApiErrorMessage, MESSAGES } from '../../Format/format.js'
+
+const successMessage = ref('')
 
 export function usePesananUser(){
     const pemesanans = ref([])
@@ -41,8 +44,7 @@ export function usePesananUser(){
         from: paginator.from ||1,
       }
     } catch (error) {
-      errorMessage.value =
-        error.response?.data?.message || 'Gagal memuat data pemesanan.'
+      errorMessage.value = getApiErrorMessage(error, MESSAGES.pemesanan.gagalMuat)
     } finally {
       isLoading.value = false
     }
@@ -59,8 +61,7 @@ export function usePesananUser(){
       pemesanan.value = response.data.data
       return response.data.data
     } catch (error) {
-      errorMessage.value =
-        error.response?.data?.message || 'Data pemesanan tidak ditemukan.'
+      errorMessage.value = getApiErrorMessage(error, MESSAGES.pemesanan.tidakDitemukan)
     } finally {
       isLoading.value = false
     }
@@ -73,14 +74,10 @@ export function usePesananUser(){
     const formData = new FormData()
     formData.append('produk_id', form.produk_id ?? '')
     // '' akan diubah middleware Laravel menjadi null => beli biasa
-    formData.append('opsi', form.opsi || '') // Wajib dikirim meski kosong
+    formData.append('opsi', form.opsi || '')
 
     if (form.nohp) {
       formData.append('nohp', form.nohp)
-    }
-
-    if (form.no_admin) {
-      formData.append('no_admin', form.no_admin)
     }
 
     // Gambar hanya dipakai untuk tukar tambah
@@ -103,15 +100,14 @@ export function usePesananUser(){
   async function tambahPemesanan(form) {
     isLoading.value = true
     errorMessage.value = ''
+    successMessage.value = ''
     try {
       const formData = buildFormData(form)
       await createPemesananUserApi(formData)
+      successMessage.value = MESSAGES.pemesanan.berhasilTambah
       router.push({ name: 'user.pemesanan' })
     } catch (error) {
-      const errors = error.response?.data?.errors
-      errorMessage.value = errors
-        ? Object.values(errors)[0][0]
-        : error.response?.data?.message || 'Gagal menambah pemesanan.'
+      errorMessage.value = getApiErrorMessage(error, MESSAGES.pemesanan.gagalTambah)
     } finally {
       isLoading.value = false
     }
@@ -122,15 +118,14 @@ export function usePesananUser(){
   async function ubahPemesanan(id, form) {
     isLoading.value = true
     errorMessage.value = ''
+    successMessage.value = ''
     try {
       const formData = buildFormData(form)
       await updatePemesananUserApi(id, formData)
+      successMessage.value = MESSAGES.pemesanan.berhasilUbah
       router.push({ name: 'user.pemesanan' })
     } catch (error) {
-      const errors = error.response?.data?.errors
-      errorMessage.value = errors
-        ? Object.values(errors)[0][0]
-        : error.response?.data?.message || 'Gagal memperbarui pemesanan.'
+      errorMessage.value = getApiErrorMessage(error, MESSAGES.pemesanan.gagalUbah)
     } finally {
       isLoading.value = false
     }
@@ -140,12 +135,13 @@ export function usePesananUser(){
   async function hapusPemesanan(id) {
     isLoading.value = true
     errorMessage.value = ''
+    successMessage.value = ''
     try {
       await deletePemesananUserApi(id)
+      successMessage.value = MESSAGES.pemesanan.berhasilHapus
       await fetchPemesanan(pagination.value.current_page)
     } catch (error) {
-      errorMessage.value =
-        error.response?.data?.message || 'Gagal menghapus pemesanan.'
+      errorMessage.value = getApiErrorMessage(error, MESSAGES.pemesanan.gagalHapus)
     } finally {
       isLoading.value = false
     }
@@ -158,6 +154,7 @@ export function usePesananUser(){
     search,
     isLoading,
     errorMessage,
+    successMessage,
     fetchPemesanan,
     fetchPemesananById,
     tambahPemesanan,

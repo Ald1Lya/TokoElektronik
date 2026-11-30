@@ -7,6 +7,9 @@ import {
   updateProdukApi,
   deleteProdukApi,
 } from '../../Api/produk.api'
+import { getApiErrorMessage, MESSAGES } from '../../Format/format.js'
+
+const successMessage = ref('')
 
 export function useProduk(){
     const produks=ref([])
@@ -41,8 +44,7 @@ export function useProduk(){
         from:paginator.from ||1,
       }
     } catch (error) {
-      errorMessage.value =
-        error.response?.data?.message || 'Gagal memuat data produk.'
+      errorMessage.value = getApiErrorMessage(error, MESSAGES.produk.gagalMuat)
     } finally {
       isLoading.value = false
     }
@@ -59,8 +61,7 @@ export function useProduk(){
       produk.value = response.data.data
       return response.data.data
     } catch (error) {
-      errorMessage.value =
-        error.response?.data?.message || 'Data produk tidak ditemukan.'
+      errorMessage.value = getApiErrorMessage(error, MESSAGES.produk.tidakDitemukan)
     } finally {
       isLoading.value = false
     }
@@ -78,29 +79,28 @@ export function useProduk(){
     formData.append('stok', form.stok ?? '')
     formData.append('batas_stok', form.batas_stok ?? '')
     formData.append('status', form.status ?? 'aktif')
-    formData.append('grade', form.grade ?? '') // Wajib untuk validasi & generate SKU
-    formData.append('deskripsi', form.deskripsi ?? '') // Opsional sesuai validasi backend
+    formData.append('grade', form.grade ?? '')
+    formData.append('deskripsi', form.deskripsi ?? '')
 
     if (form.gambar instanceof File) {
       formData.append('gambar', form.gambar)
     }
     return formData
   }
-  
+
 
   // Tambah produk baru
   async function tambahProduk(form) {
     isLoading.value = true
     errorMessage.value = ''
+    successMessage.value = ''
     try {
       const formData = buildFormData(form)
       await createProdukApi(formData)
+      successMessage.value = MESSAGES.produk.berhasilTambah
       router.push({ name: 'admin.produk' })
     } catch (error) {
-      const errors = error.response?.data?.errors
-      errorMessage.value = errors
-        ? Object.values(errors)[0][0]
-        : error.response?.data?.message || 'Gagal menambah produk.'
+      errorMessage.value = getApiErrorMessage(error, MESSAGES.produk.gagalTambah)
     } finally {
       isLoading.value = false
     }
@@ -110,15 +110,14 @@ export function useProduk(){
   async function editProduk(id, form) {
     isLoading.value = true
     errorMessage.value = ''
+    successMessage.value = ''
     try {
       const formData = buildFormData(form)
       await updateProdukApi(id, formData)
+      successMessage.value = MESSAGES.produk.berhasilUbah
       router.push({ name: 'admin.produk' })
     } catch (error) {
-      const errors = error.response?.data?.errors
-      errorMessage.value = errors
-        ? Object.values(errors)[0][0]
-        : error.response?.data?.message || 'Gagal memperbarui produk.'
+      errorMessage.value = getApiErrorMessage(error, MESSAGES.produk.gagalUbah)
     } finally {
       isLoading.value = false
     }
@@ -128,12 +127,13 @@ export function useProduk(){
   async function hapusProduk(id) {
     isLoading.value = true
     errorMessage.value = ''
+    successMessage.value = ''
     try {
       await deleteProdukApi(id)
+      successMessage.value = MESSAGES.produk.berhasilHapus
       await fetchProduk(pagination.value.current_page)
     } catch (error) {
-      errorMessage.value =
-        error.response?.data?.message || 'Gagal menghapus produk.'
+      errorMessage.value = getApiErrorMessage(error, MESSAGES.produk.gagalHapus)
     } finally {
       isLoading.value = false
     }
@@ -146,6 +146,7 @@ export function useProduk(){
     search,
     isLoading,
     errorMessage,
+    successMessage,
     fetchProduk,
     fetchProdukById,
     tambahProduk,

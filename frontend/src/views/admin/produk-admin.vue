@@ -3,12 +3,14 @@
 import { useProdukAdminView } from '../../Pages/Admin/produkAdmin.util';
 
 const{
-    storageUrl,
+    formatGambar,
+    formatRupiah,
     produks,
     pagination,
     search,
     isLoading,
     errorMessage,
+    successMessage,
     itemToDelete,
     fetchProduk,
     bukaModalHapus,
@@ -37,6 +39,11 @@ const{
     <!-- Teks Error -->
     <div v-if="errorMessage" class="rounded-lg bg-red-50 p-4 text-sm text-red-600">
       {{ errorMessage }}
+    </div>
+
+    <!-- Teks Sukses -->
+    <div v-if="successMessage" class="rounded-lg bg-green-50 p-4 text-sm text-green-600">
+      {{ successMessage }}
     </div>
 
     <!-- TABEL PRODUK -->
@@ -102,7 +109,7 @@ const{
                 {{ item.name }}
               </td>
               <td class="px-5 py-3 font-medium text-slate-800">
-                Rp {{ Number(item.harga).toLocaleString('id-ID') }}
+                {{ formatRupiah(item.harga) }}
               </td>
               <td class="px-5 py-3 text-slate-600">
                 {{ item.stok }}
@@ -122,7 +129,7 @@ const{
               <td class="px-5 py-3">
                 <img
                   v-if="item.gambar"
-                  :src="`${storageUrl}${item.gambar}`"
+                  :src="formatGambar(item.gambar)"
                   :alt="item.name"
                   class="h-12 w-12 rounded-lg border border-slate-200 object-cover"
                 />

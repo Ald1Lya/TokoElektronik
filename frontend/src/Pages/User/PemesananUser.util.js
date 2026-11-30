@@ -1,6 +1,6 @@
 import { ref, onMounted } from 'vue'
 import { usePesananUser } from '../../Composables/Master/usePesananUser.js'
-import { STORAGE_URL, formatRupiah } from '../../Format/format.js'
+import { STORAGE_URL, formatRupiah, formatGambar } from '../../Format/format.js'
 
 export function usePemesananUserView(){
 const {
@@ -9,6 +9,7 @@ const {
   search,
   isLoading,
   errorMessage,
+  successMessage,
   fetchPemesanan,
   hapusPemesanan,
 } = usePesananUser()
@@ -35,12 +36,14 @@ function onSearch() {
 
 return{
     storageUrl: STORAGE_URL,
+    formatGambar,
     formatRupiah,
     pemesanans,
     pagination,
     search,
     isLoading,
     errorMessage,
+    successMessage,
     itemToDelete,
     fetchPemesanan,
     hapusPemesanan,

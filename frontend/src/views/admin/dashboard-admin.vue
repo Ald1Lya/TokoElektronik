@@ -2,7 +2,7 @@
 import { useAdminBerandaView } from '../../Pages/Admin/dashboardAdmin.util';
 
 const {
-  storageUrl,
+  formatGambar,
   form,
   loading,
   errors,
@@ -89,7 +89,7 @@ const {
           <!-- Preview Background Lama -->
           <div v-else-if="form.old_background" class="mt-3">
             <p class="mb-1 text-xs font-medium text-slate-500">Background Aktif Saat Ini:</p>
-            <img :src="storageUrl + form.old_background" class="h-36 w-full rounded-lg border border-slate-200 object-cover sm:w-1/2" alt="Background Aktif" />
+            <img :src="formatGambar(form.old_background)" class="h-36 w-full rounded-lg border border-slate-200 object-cover sm:w-1/2" alt="Background Aktif" />
           </div>
         </div>
 
@@ -124,7 +124,7 @@ const {
             <p class="mb-2 text-xs font-medium text-slate-500">Foto Banner Aktif ({{ form.old_gambar.length }}/3):</p>
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div v-for="(img, index) in form.old_gambar" :key="index" class="overflow-hidden rounded-lg border border-slate-200">
-                <img :src="storageUrl + img" class="h-36 w-full object-cover" alt="Banner Aktif" />
+                <img :src="formatGambar(img)" class="h-36 w-full object-cover" alt="Banner Aktif" />
               </div>
             </div>
           </div>

@@ -5,7 +5,7 @@ import { useAuth } from '../../Composables/Auth/useAuth';
 const { isLoggedIn } = useAuth()
 
 const {
-  storageUrl,
+  formatGambar,
   formatRupiah,
   loading,
   produkList,
@@ -66,7 +66,7 @@ const {
       >
         <div class="overflow-hidden aspect-square bg-gray-100">
           <img
-            :src="item.gambar ? storageUrl + item.gambar : 'https://placehold.co/400x400?text=No+Image'"
+            :src="formatGambar(item.gambar)"
             class="w-full h-full object-cover hover:scale-105 transition duration-300"
             :alt="item.name"
           />

@@ -3,7 +3,7 @@ import { RouterLink, RouterView } from 'vue-router'
 import FooterView from '../Footer/FooterView.vue';
 import { useAuth } from '../../Composables/Auth/useAuth'
 
-const { isLoggedIn, logout } = useAuth()
+const { isLoggedIn, userName, logout } = useAuth()
 
 function refreshAos() {
   window.AOS?.refreshHard()
@@ -37,6 +37,9 @@ function refreshAos() {
 
         <!-- Kanan -->
         <div class="flex items-center gap-4">
+          <span v-if="isLoggedIn" class="hidden text-sm font-medium text-gray-700 sm:block">
+            Halo, {{ userName }}
+          </span>
           <RouterLink
             v-if="!isLoggedIn"
             :to="{ name: 'auth.login' }"

@@ -2,8 +2,9 @@
 import { usePemesananUserView } from '../../Pages/User/PemesananUser.util';
 
 const {
-  storageUrl,
+  formatGambar,
   formatRupiah,
+  successMessage,
   pemesanans,
   pagination,
   search,
@@ -49,6 +50,14 @@ const {
         class="rounded-lg bg-red-50 p-4 text-sm text-red-600 mb-6"
       >
         {{ errorMessage }}
+      </div>
+
+      <!-- Teks Sukses -->
+      <div
+        v-if="successMessage"
+        class="rounded-lg bg-green-50 p-4 text-sm text-green-600 mb-6"
+      >
+        {{ successMessage }}
       </div>
 
       <!-- TABEL PEMESANAN -->
@@ -130,7 +139,7 @@ const {
                     >
                       <img
                         v-if="gambar"
-                        :src="`${storageUrl}${gambar}`"
+                        :src="formatGambar(gambar)"
                         :alt="`Gambar ${gambarIndex + 1}`"
                         class="h-12 w-12 rounded-lg border border-slate-200 object-cover"
                       />

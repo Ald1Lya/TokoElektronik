@@ -1,8 +1,19 @@
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import router from '../../Router/index.js'
 import { loginApi, registerApi, logoutApi, checkAdminApi } from '../../Api/auth.api.js'
+import { getApiErrorMessage, MESSAGES } from '../../Format/format.js'
+
+function getStoredUser() {
+  try {
+    return JSON.parse(localStorage.getItem('user') || 'null')
+  } catch {
+    return null
+  }
+}
 
 const isLoggedIn = ref(!!localStorage.getItem('token'))
+const currentUser = ref(getStoredUser())
+const userName = computed(() => currentUser.value?.name || currentUser.value?.email || 'User')
 
 export function useAuth() {
   const isLoading = ref(false)
@@ -13,6 +24,7 @@ export function useAuth() {
     localStorage.setItem('token', token)
     localStorage.setItem('role', user.role)
     localStorage.setItem('user', JSON.stringify(user))
+    currentUser.value = user
     isLoggedIn.value = true
 
     if (user.role === 'admin') {
@@ -38,7 +50,7 @@ export function useAuth() {
       const response = await loginApi(form)
       setSessionAndRedirect(response.data.token, response.data.user)
     } catch (error) {
-      errorMessage.value = error.response?.data?.message || 'Email atau password salah.'
+      errorMessage.value = getApiErrorMessage(error, MESSAGES.auth.loginGagal)
     } finally {
       isLoading.value = false
     }
@@ -52,10 +64,7 @@ export function useAuth() {
       // Langsung arahkan ke halaman login tanpa simpan session
       await router.push('/login')
     } catch (error) {
-      const errors = error.response?.data?.errors
-      errorMessage.value = errors
-        ? Object.values(errors)[0][0]
-        : (error.response?.data?.message || 'Registrasi gagal.')
+      errorMessage.value = getApiErrorMessage(error, MESSAGES.auth.registerGagal)
     } finally {
       isLoading.value = false
     }
@@ -68,10 +77,11 @@ export function useAuth() {
       localStorage.removeItem('token')
       localStorage.removeItem('role')
       localStorage.removeItem('user')
+      currentUser.value = null
       isLoggedIn.value = false
       router.push({ name: 'auth.login' })
     }
   }
 
-  return { isLoading, errorMessage, hasAdmin, isLoggedIn, checkAdminStatus, login, register, logout }
+  return { isLoading, errorMessage, hasAdmin, isLoggedIn, currentUser, userName, checkAdminStatus, login, register, logout }
 }

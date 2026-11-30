@@ -6,6 +6,7 @@ const{
     isLoading,
     pagination,
     errorMessage,
+    successMessage,
     itemToDelete,
     isDeleting,
     fetchKategori,
@@ -38,6 +39,11 @@ const{
       <!-- Teks Error -->
       <div v-if="errorMessage" class="rounded-lg bg-red-50 p-4 text-sm text-red-600">
         {{ errorMessage }}
+      </div>
+
+      <!-- Teks Sukses -->
+      <div v-if="successMessage" class="rounded-lg bg-green-50 p-4 text-sm text-green-600">
+        {{ successMessage }}
       </div>
 
       <!-- TABEL KATEGORI -->

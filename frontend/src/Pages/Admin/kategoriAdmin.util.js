@@ -8,6 +8,7 @@ const {
   isLoading,
   pagination,
   errorMessage,
+  successMessage,
   fetchKategori,
   hapusKategori,
 } = useKategori()
@@ -39,6 +40,7 @@ return{
     isLoading,
     pagination,
     errorMessage,
+    successMessage,
     fetchKategori,
     hapusKategori,
     bukaModalHapus,
