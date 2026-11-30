@@ -20,7 +20,7 @@ const {
 <template>
   <section class="max-w-7xl mx-auto px-6 pt-28 pb-16">
     <!-- Header & Search Bar -->
-    <div data-aos="fade-up" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+    <div data-aos="zoom-in" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
       <div>
         <h1 class="text-2xl md:text-3xl font-bold text-gray-900">Semua Unit Tersedia</h1>
         <p class="text-sm text-gray-500 mt-1">Pilih unit laptop, HP, atau kamera bekas berkualitas.</p>
@@ -84,6 +84,9 @@ const {
               {{ formatRupiah(item.harga) }}
             </p>
           </div>
+          <span class="text-[14px] text-slate-600 break-words whitespace-normal">
+            Deskripsi: {{ item.deskripsi }}
+          </span>
 
           <div class="mt-3 flex items-center justify-between">
             <span

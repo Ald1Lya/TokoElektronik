@@ -41,7 +41,7 @@ const router = createRouter({
           name: 'user.katalog',
           component: () => import('../Views/User/Katalog/index.vue'),
         },
-        // menggunakan Login User
+        // menggunakan Login User pake requireAuth:true doang karena defaulth register lagnsung ke user 
         {
           path: '/pemesanan/create',
           name: 'user.create.pemesanan',

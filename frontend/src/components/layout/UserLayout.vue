@@ -1,9 +1,22 @@
+```vue
 <script setup>
+import { ref } from 'vue'
 import { RouterLink, RouterView } from 'vue-router'
-import FooterView from '../Footer/FooterView.vue';
+import FooterView from '../Footer/FooterView.vue'
 import { useAuth } from '../../Composables/Auth/useAuth'
 
 const { isLoggedIn, userName, logout } = useAuth()
+
+const isMenuOpen = ref(false)
+
+function closeMenu() {
+  isMenuOpen.value = false
+}
+
+function handleLogout() {
+  closeMenu()
+  logout()
+}
 
 function refreshAos() {
   window.AOS?.refreshHard()
@@ -12,64 +25,214 @@ function refreshAos() {
 
 <template>
   <div class="min-h-screen flex flex-col bg-white text-gray-800">
+
     <!-- NAVBAR -->
-    <nav class="fixed top-0 inset-x-0 z-50 bg-white/80 backdrop-blur-md shadow-sm py-4 animate-navfade">
-      <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <!-- Logo -->
-        <RouterLink :to="{ name: 'user.home' }" class="font-bold text-blue-600 text-lg">
-          Gadget<span class="text-gray-800">Bekas</span>
-        </RouterLink>
+    <nav class="fixed top-0 inset-x-0 z-50 bg-white/90 backdrop-blur-md shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
 
-        <!-- Menu Tengah -->
-        <ul class="hidden md:flex gap-8 text-sm font-medium">
-          <li>
-            <RouterLink :to="{ name: 'user.home' }" class="nav">Beranda</RouterLink>
-          </li>
-          <li>
-            <RouterLink :to="{ name: 'user.katalog' }" class="nav">Katalog</RouterLink>
-          </li>
+        <!-- NAVBAR UTAMA -->
+        <div class="h-16 flex items-center justify-between">
 
-          <li> <!--ATAU menggunakan path khusus ROute bukan pindah halaman tapi pake # -->
-          <router-link :to="{ path: 'user.home', hash: '#tentang' }" class="nav">Tentang Kami</router-link>
-          </li>
-
-        </ul>
-
-        <!-- Kanan -->
-        <div class="flex items-center gap-4">
-          <span v-if="isLoggedIn" class="hidden text-sm font-medium text-gray-700 sm:block">
-            Halo, {{ userName }}
-          </span>
+          <!-- LOGO -->
           <RouterLink
-            v-if="!isLoggedIn"
-            :to="{ name: 'auth.login' }"
-            class="text-sm font-medium text-gray-700 hover:text-blue-600 transition"
+            :to="{ name: 'user.home' }"
+            class="font-bold text-blue-600 text-lg"
+            @click="closeMenu"
           >
-            Login
+            Gadget<span class="text-gray-800">Bekas</span>
           </RouterLink>
-          <RouterLink
-            v-if="isLoggedIn"
-            :to="{ name: 'user.pemesanan' }"
-            class="bg-blue-600 text-white text-sm px-4 py-2 rounded-lg hover:bg-blue-700 transition"
-          >
-            Pemesanan
-          </RouterLink>
+
+          <!-- MENU DESKTOP -->
+          <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
+            <li>
+              <RouterLink :to="{ name: 'user.home' }" class="nav">
+                Beranda
+              </RouterLink>
+            </li>
+
+            <li>
+              <RouterLink :to="{ name: 'user.katalog' }" class="nav">
+                Katalog
+              </RouterLink>
+            </li>
+
+            <li>
+              <RouterLink
+                :to="{ name: 'user.home', hash: '#tentang' }"
+                class="nav"
+              >
+                Tentang Kami
+              </RouterLink>
+            </li>
+          </ul>
+
+          <!-- AKSI DESKTOP -->
+          <div class="hidden md:flex items-center gap-4">
+            <span
+              v-if="isLoggedIn"
+              class="text-sm font-medium text-gray-700"
+            >
+              Halo, {{ userName }}
+            </span>
+
+            <RouterLink
+              v-if="!isLoggedIn"
+              :to="{ name: 'auth.login' }"
+              class="text-sm font-medium text-gray-700 hover:text-blue-600 transition"
+            >
+              Login
+            </RouterLink>
+
+            <RouterLink
+              v-if="isLoggedIn"
+              :to="{ name: 'user.pemesanan' }"
+              class="bg-blue-600 text-white text-sm px-4 py-2 rounded-lg hover:bg-blue-700 transition"
+            >
+              Pemesanan
+            </RouterLink>
+
+            <button
+              v-if="isLoggedIn"
+              type="button"
+              class="text-sm font-medium text-gray-700 hover:text-red-600 transition"
+              @click="logout"
+            >
+              Logout
+            </button>
+          </div>
+
+          <!-- TOMBOL HAMBURGER MOBILE -->
           <button
-            v-if="isLoggedIn"
             type="button"
-            class="text-sm font-medium text-gray-700 hover:text-red-600 transition"
-            @click="logout"
+            class="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100"
+            :aria-expanded="isMenuOpen"
+            aria-label="Buka atau tutup menu navigasi"
+            @click="isMenuOpen = !isMenuOpen"
           >
-            Logout
+            <svg
+              v-if="!isMenuOpen"
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-6 h-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+
+            <svg
+              v-else
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-6 h-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
           </button>
+
         </div>
+
+        <!-- MENU MOBILE -->
+        <Transition name="mobile-menu">
+          <div
+            v-if="isMenuOpen"
+            class="md:hidden border-t border-gray-100 py-4"
+          >
+            <ul class="flex flex-col gap-1 text-sm font-medium">
+
+              <li>
+                <RouterLink
+                  :to="{ name: 'user.home' }"
+                  class="mobile-nav"
+                  @click="closeMenu"
+                >
+                  Beranda
+                </RouterLink>
+              </li>
+
+              <li>
+                <RouterLink
+                  :to="{ name: 'user.katalog' }"
+                  class="mobile-nav"
+                  @click="closeMenu"
+                >
+                  Katalog
+                </RouterLink>
+              </li>
+
+              <li>
+                <RouterLink
+                  :to="{ name: 'user.home', hash: '#tentang' }"
+                  class="mobile-nav"
+                  @click="closeMenu"
+                >
+                  Tentang Kami
+                </RouterLink>
+              </li>
+
+              <li v-if="isLoggedIn">
+                <RouterLink
+                  :to="{ name: 'user.pemesanan' }"
+                  class="mobile-nav text-blue-600"
+                  @click="closeMenu"
+                >
+                  Pemesanan
+                </RouterLink>
+              </li>
+
+              <li v-if="!isLoggedIn">
+                <RouterLink
+                  :to="{ name: 'auth.login' }"
+                  class="mobile-nav"
+                  @click="closeMenu"
+                >
+                  Login
+                </RouterLink>
+              </li>
+
+              <li v-if="isLoggedIn">
+                <div class="px-4 py-2 text-gray-500">
+                  Halo, {{ userName }}
+                </div>
+              </li>
+
+              <li v-if="isLoggedIn">
+                <button
+                  type="button"
+                  class="mobile-nav w-full text-left text-red-600"
+                  @click="handleLogout"
+                >
+                  Logout
+                </button>
+              </li>
+
+            </ul>
+          </div>
+        </Transition>
+
       </div>
     </nav>
 
     <!-- KONTEN DINAMIS -->
-    <main class="flex-1">
+    <main class="flex-1 pt-16">
       <RouterView v-slot="{ Component }">
-        <Transition name="page-fade" mode="out-in" @after-enter="refreshAos">
+        <Transition
+          name="page-fade"
+          mode="out-in"
+          @after-enter="refreshAos"
+        >
           <component :is="Component" />
         </Transition>
       </RouterView>
@@ -77,7 +240,6 @@ function refreshAos() {
 
     <!-- FOOTER -->
     <FooterView />
-
 
   </div>
 </template>
@@ -88,9 +250,11 @@ function refreshAos() {
   color: #374151;
   transition: color 0.2s;
 }
+
 .nav:hover {
   color: #2563eb;
 }
+
 .nav::after {
   content: '';
   position: absolute;
@@ -101,54 +265,49 @@ function refreshAos() {
   background: #2563eb;
   transition: width 0.25s;
 }
+
 .nav:hover::after {
   width: 100%;
 }
 
-.drop {
+.mobile-nav {
   display: block;
-  padding: 6px 14px;
-  font-size: 13px;
+  padding: 12px 16px;
   color: #374151;
+  transition: background 0.2s, color 0.2s;
 }
-.drop:hover {
+
+.mobile-nav:hover {
   background: #eff6ff;
   color: #2563eb;
 }
 
-.group:hover .dropdown {
-  opacity: 1;
-  visibility: visible;
+/* Animasi menu mobile */
+.mobile-menu-enter-active,
+.mobile-menu-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-@supports (animation-timeline: scroll()) {
-  .animate-navfade {
-    animation: navfade linear both;
-    animation-timeline: scroll();
-    animation-range: 0 120px;
-  }
-  @keyframes navfade {
-    from {
-      background: rgba(255, 255, 255, 1);
-      box-shadow: none;
-    }
-    to {
-      background: rgba(255, 255, 255, 0.6);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-    }
-  }
+.mobile-menu-enter-from,
+.mobile-menu-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
 }
 
+/* Animasi perpindahan halaman */
 .page-fade-enter-active,
 .page-fade-leave-active {
   transition: opacity 0.28s ease, transform 0.28s ease;
 }
+
 .page-fade-enter-from {
   opacity: 0;
   transform: translateY(10px);
 }
+
 .page-fade-leave-to {
   opacity: 0;
   transform: translateY(-6px);
 }
 </style>
+```
