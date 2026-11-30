@@ -23,5 +23,6 @@ export function createBrandcrud() {
     errorMessage,
     form,
     handleSubmit,
+    tambahBrand,
   }
 }

@@ -2,6 +2,8 @@ import { ref } from 'vue'
 import router from '../../Router/index.js'
 import { loginApi, registerApi, logoutApi, checkAdminApi } from '../../Api/auth.api.js'
 
+const isLoggedIn = ref(!!localStorage.getItem('token'))
+
 export function useAuth() {
   const isLoading = ref(false)
   const errorMessage = ref('')
@@ -11,6 +13,7 @@ export function useAuth() {
     localStorage.setItem('token', token)
     localStorage.setItem('role', user.role)
     localStorage.setItem('user', JSON.stringify(user))
+    isLoggedIn.value = true
 
     if (user.role === 'admin') {
       router.push({ name: 'admin.dashboard' })
@@ -65,9 +68,10 @@ export function useAuth() {
       localStorage.removeItem('token')
       localStorage.removeItem('role')
       localStorage.removeItem('user')
+      isLoggedIn.value = false
       router.push({ name: 'auth.login' })
     }
   }
 
-  return { isLoading, errorMessage, hasAdmin, checkAdminStatus, login, register, logout }
+  return { isLoading, errorMessage, hasAdmin, isLoggedIn, checkAdminStatus, login, register, logout }
 }

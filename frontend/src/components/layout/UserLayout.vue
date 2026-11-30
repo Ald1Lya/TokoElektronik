@@ -1,6 +1,13 @@
 <script setup>
 import { RouterLink, RouterView } from 'vue-router'
 import FooterView from '../Footer/FooterView.vue';
+import { useAuth } from '../../Composables/Auth/useAuth'
+
+const { isLoggedIn } = useAuth()
+
+function refreshAos() {
+  window.AOS?.refreshHard()
+}
 </script>
 
 <template>
@@ -31,17 +38,19 @@ import FooterView from '../Footer/FooterView.vue';
         <!-- Kanan -->
         <div class="flex items-center gap-4">
           <RouterLink
+            v-if="!isLoggedIn"
             :to="{ name: 'auth.login' }"
             class="text-sm font-medium text-gray-700 hover:text-blue-600 transition"
           >
             Login
           </RouterLink>
-          <a
-            href="#"
+          <RouterLink
+            v-if="isLoggedIn"
+            :to="{ name: 'user.pemesanan' }"
             class="bg-blue-600 text-white text-sm px-4 py-2 rounded-lg hover:bg-blue-700 transition"
           >
-            WhatsApp
-          </a>
+            Pemesanan
+          </RouterLink>
         </div>
       </div>
     </nav>
@@ -49,7 +58,7 @@ import FooterView from '../Footer/FooterView.vue';
     <!-- KONTEN DINAMIS -->
     <main class="flex-1">
       <RouterView v-slot="{ Component }">
-        <Transition name="page-fade" mode="out-in">
+        <Transition name="page-fade" mode="out-in" @after-enter="refreshAos">
           <component :is="Component" />
         </Transition>
       </RouterView>

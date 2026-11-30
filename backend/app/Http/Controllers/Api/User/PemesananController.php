@@ -52,6 +52,7 @@ public function index(Request $request)
                 'status' => ['pending', 'batal', 'konfirmasi'],
                 'gambar' => ['gambar1', 'gambar2', 'gambar3'],
                 'nohp' => 'wajib diisi jika opsi = tukar_tambah',
+                'keterangan' => 'gambar1/2/3 wajib diupload jika opsi = tukar_tambah',
             ],
         ]);
     }
@@ -61,30 +62,31 @@ public function index(Request $request)
         $validated = $request->validate([
             'produk_id' => ['required', 'exists:produks,id'],
             'opsi' => ['nullable', 'in:tukar_tambah'],
-            'no_admin' => ['nullable', 'string', 'max:255'],
             'nohp' => ['nullable', 'string', 'max:20', Rule::requiredIf(fn () => $request->input('opsi') === 'tukar_tambah')],
-            'gambar1' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
-            'gambar2' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
-            'gambar3' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+            'gambar1' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048', Rule::requiredIf(fn () => $request->input('opsi') === 'tukar_tambah')],
+            'gambar2' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048', Rule::requiredIf(fn () => $request->input('opsi') === 'tukar_tambah')],
+            'gambar3' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048', Rule::requiredIf(fn () => $request->input('opsi') === 'tukar_tambah')],
         ]);
 
-        // Store Gambar dengan Handler WebP
+        $validated['opsi'] = $validated['opsi'] ?? null;
+
+        // Store Gambar dengan Handler WebP (hanya dipakai untuk tukar tambah)
         foreach (['gambar1', 'gambar2', 'gambar3'] as $field) {
-            if ($request->hasFile($field)) {
+            if ($validated['opsi'] === 'tukar_tambah' && $request->hasFile($field)) {
                 $path = $this->uploadWebp($request->file($field));
                 if (! $path) {
                     return response()->json(['message' => 'Format gambar tidak didukung!'], 422);
                 }
                 $validated[$field] = $path;
+            } else {
+                $validated[$field] = null;
             }
         }
 
         // user_id dan status tidak diambil dari request
         $validated['user_id'] = Auth::id();
         $validated['status'] = 'pending';
-        $validated['opsi'] = $validated['opsi'] ?? null;
-        // no_admin tetap NOT NULL di migrasi, jadi diisi default
-        $validated['no_admin'] = $validated['no_admin'] ?: '-';
+        // no_admin sengaja tidak diset: kolom nullable, nanti diisi admin
 
         if ($validated['opsi'] === null) {
             $validated['nohp'] = null;
@@ -129,6 +131,7 @@ public function index(Request $request)
                 'status' => ['pending', 'batal', 'konfirmasi'],
                 'gambar' => ['gambar1', 'gambar2', 'gambar3'],
                 'nohp' => 'wajib diisi jika opsi = tukar_tambah',
+                'keterangan' => 'gambar1/2/3 wajib diupload jika opsi = tukar_tambah',
             ],
         ]);
     }
@@ -145,12 +148,11 @@ public function index(Request $request)
 
         $validated = $request->validate([
             'opsi' => ['sometimes', 'nullable', 'in:tukar_tambah'],
-            'no_admin' => ['sometimes', 'nullable', 'string', 'max:255'],
             'nohp' => ['sometimes', 'nullable', 'string', 'max:20', Rule::requiredIf(fn () => $request->input('opsi') === 'tukar_tambah')],
             'status' => ['sometimes', 'in:pending,batal,konfirmasi'],
-            'gambar1' => ['sometimes', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
-            'gambar2' => ['sometimes', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
-            'gambar3' => ['sometimes', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+            'gambar1' => ['sometimes', 'nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048', Rule::requiredIf(fn () => $request->input('opsi') === 'tukar_tambah' && $pemesanan->opsi !== 'tukar_tambah')],
+            'gambar2' => ['sometimes', 'nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048', Rule::requiredIf(fn () => $request->input('opsi') === 'tukar_tambah' && $pemesanan->opsi !== 'tukar_tambah')],
+            'gambar3' => ['sometimes', 'nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048', Rule::requiredIf(fn () => $request->input('opsi') === 'tukar_tambah' && $pemesanan->opsi !== 'tukar_tambah')],
         ]);
 
         if (isset($validated['status']) && $validated['status'] === 'konfirmasi') {
@@ -167,15 +169,21 @@ public function index(Request $request)
 
         if ($opsiSekarang === null) {
             $validated['nohp'] = null;
-        } elseif (array_key_exists('nohp', $validated) && blank($validated['nohp'])) {
+        } elseif (blank($validated['nohp'] ?? $pemesanan->nohp)) {
             return response()->json(['message' => 'No. HP wajib diisi untuk tukar tambah.'], 422);
         }
 
-        if (array_key_exists('no_admin', $validated) && blank($validated['no_admin'])) {
-            $validated['no_admin'] = '-';
-        }
-
         foreach (['gambar1', 'gambar2', 'gambar3'] as $field) {
+            if ($opsiSekarang === null) {
+                // Hapus sisa gambar lama saat user beralih ke beli biasa
+                if ($pemesanan->{$field} && Storage::disk('public')->exists($pemesanan->{$field})) {
+                    Storage::disk('public')->delete($pemesanan->{$field});
+                }
+
+                $validated[$field] = null;
+                continue;
+            }
+
             if ($request->hasFile($field)) {
                 $path = $this->uploadWebp($request->file($field));
                 if (! $path) {

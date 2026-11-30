@@ -41,6 +41,19 @@ const router = createRouter({
           name: 'user.katalog',
           component: () => import('../Views/User/dashboard-katalog.vue'),
         },
+        // menggunakan Login User
+        {
+          path: '/pemesanan/create',
+          name: 'user.create.pemesanan',
+          component: () => import('../Views/User/Crud/Pemesanan/create.vue'),
+          meta: { requiresAuth: true },
+        },
+        {
+          path: '/pemesanan',
+          name: 'user.pemesanan',
+          component: () => import('../Views/User/dashboard-pemesanan.vue'),
+          meta: { requiresAuth: true },
+        },
 
       ]
     },

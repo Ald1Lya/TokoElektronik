@@ -1,5 +1,8 @@
 <script setup>
 import { useDashboardKatalogView } from '../../Pages/User/katalogUser.util';
+import { useAuth } from '../../Composables/Auth/useAuth';
+
+const { isLoggedIn } = useAuth()
 
 const {
   storageUrl,
@@ -92,6 +95,26 @@ const {
             <span class="text-[11px] text-gray-400">
               Stok: {{ item.stok }}
             </span>
+          </div>
+
+          <div class="mt-3">
+            <RouterLink
+              v-if="isLoggedIn"
+              :to="{
+                name: 'user.create.pemesanan',
+                query: { produk_id: item.id, nama: item.name, harga: item.harga },
+              }"
+              class="block rounded-lg bg-blue-600 px-4 py-2 text-center text-sm font-semibold text-white transition hover:bg-blue-700"
+            >
+              Pesan
+            </RouterLink>
+            <RouterLink
+              v-else
+              :to="{ name: 'auth.login' }"
+              class="block rounded-lg border border-blue-600 px-4 py-2 text-center text-sm font-semibold text-blue-600 transition hover:bg-blue-50"
+            >
+              Login untuk Pesan
+            </RouterLink>
           </div>
         </div>
       </div>

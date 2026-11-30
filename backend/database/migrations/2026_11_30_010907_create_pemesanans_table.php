@@ -17,10 +17,10 @@ return new class extends Migration
             $table->foreignId('produk_id')->constrained()->cascadeOnDelete();
             $table->enum('opsi',['tukar_tambah'])->nullable();
             $table->enum('status',['pending', 'batal','konfirmasi']);
-            $table->string('no_admin');
-            $table->string('gambar1');
-            $table->string('gambar2');
-            $table->string('gambar3');
+            $table->string('no_admin')->nullable();
+            $table->string('gambar1')->nullable();
+            $table->string('gambar2')->nullable();
+            $table->string('gambar3')->nullable();
             $table->string('nohp')->nullable();
             $table->timestamps();
         });
