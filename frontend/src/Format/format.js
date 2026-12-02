@@ -14,6 +14,15 @@ export const formatGambar = (
   return path ? `${STORAGE_URL}${path}` : fallback
 }
 
+export const formatTanggal = (tanggal) => {
+  if (!tanggal) return '-'
+  return new Date(tanggal).toLocaleDateString('id-ID', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  })
+}
+
 export const getApiErrorMessage = (error, fallback = 'Terjadi kesalahan.') => {
   const errors = error.response?.data?.errors
   if (errors) return Object.values(errors)[0][0]
@@ -74,6 +83,9 @@ export const MESSAGES = {
     gagalSimpan: 'Terjadi kesalahan, gagal menyimpan.',
     berhasilHapus: 'Data beranda berhasil dihapus.',
     gagalHapus: 'Gagal menghapus data beranda.',
+  },
+  laporan: {
+    gagalMuat: 'Gagal memuat data laporan.',
   },
 }
 

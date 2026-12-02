@@ -144,6 +144,14 @@ const router = createRouter({
         },
         
         
+        // URL untuk Pemesanan
+        {
+          path: 'pemesanan',
+          name: 'admin.pemesanan',
+          component: ()=> import('../Views/Admin/Pemesanan/index.vue'),
+        },
+
+
         // URL untuk Laporan
         {
           path: 'laporan',

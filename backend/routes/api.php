@@ -11,6 +11,8 @@ use App\Http\Controllers\Api\Auth\AuthController;
 use App\Http\Controllers\Api\Admin\BerandaController;
 use App\Http\Controllers\Api\Admin\BrandController;
 use App\Http\Controllers\Api\Admin\KategoriController;
+use App\Http\Controllers\Api\Admin\LaporanController;
+use App\Http\Controllers\Api\Admin\PemesananAdminController;
 use App\Http\Controllers\Api\Admin\ProdukController;
 
 
@@ -48,6 +50,10 @@ Route::middleware('auth:sanctum')->prefix('admin')->group(function () {
     Route::apiResource('produk', ProdukController::class);
     
     Route::apiResource('beranda', BerandaController::class);
+
+    Route::apiResource('laporan', LaporanController::class);
+
+    Route::apiResource('pemesanan', PemesananAdminController::class);
 });
 
 

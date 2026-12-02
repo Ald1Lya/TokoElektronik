@@ -63,6 +63,14 @@ watch(() => route.fullPath, () => {
 
 
         <RouterLink
+          :to="{ name: 'admin.pemesanan' }"
+          class="block rounded-lg px-3 py-2.5 text-sm font-medium transition hover:bg-white/5 hover:text-white"
+          active-class="bg-blue-600 text-white hover:bg-blue-500"
+        >
+          Pemesanan
+        </RouterLink>
+
+        <RouterLink
           :to="{ name: 'admin.laporan' }"
           class="block rounded-lg px-3 py-2.5 text-sm font-medium transition hover:bg-white/5 hover:text-white"
           active-class="bg-blue-600 text-white hover:bg-blue-500"
